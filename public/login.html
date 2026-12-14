@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Log in to TalentBridge AI to access your career development and recruitment dashboard."
+    />
+
+    <title>Login | TalentBridge AI</title>
+
+    <link rel="stylesheet" href="auth.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Cloudflare Turnstile -->
+    <script
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+      async
+      defer
+    ></script>
+  </head>
+
+  <body>
+    <main class="auth-page">
+      <!-- LOGIN FORM -->
+      <section class="auth-form-section">
+        <div class="auth-form-container">
+          <a href="index.html" class="auth-brand">
+            <div class="auth-brand-icon">
+              <i class="fas fa-bridge"></i>
+            </div>
+            <span>TalentBridge <span class="auth-brand-ai">AI</span></span>
+          </a>
+
+          <div class="auth-heading">
+            <h1>Welcome Back!</h1>
+            <p>Log in to continue your career journey with TalentBridge AI.</p>
+          </div>
+
+          <!-- Status messages -->
+          <div
+            class="auth-message"
+            id="loginMessage"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+          <!-- Login form -->
+          <form class="auth-form" id="loginForm">
+            <div class="auth-form-group">
+              <label for="email" class="auth-label"> Email Address </label>
+
+              <div class="auth-input-wrapper">
+                <i class="fas fa-envelope auth-input-icon"></i>
+
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="auth-input"
+                  placeholder="Enter your email address"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="auth-form-group">
+              <label for="password" class="auth-label"> Password </label>
+
+              <div class="auth-input-wrapper">
+                <i class="fas fa-lock auth-input-icon"></i>
+
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="auth-input"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+
+                <button
+                  type="button"
+                  class="auth-password-toggle"
+                  id="togglePassword"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="auth-form-options">
+              <label class="auth-checkbox-label">
+                <input type="checkbox" id="rememberMe" name="rememberMe" />
+                <span>Remember me</span>
+              </label>
+
+              <a href="forgot-password.html" class="auth-link">
+                Forgot password?
+              </a>
+            </div>
+
+            <!-- CLOUDFLARE TURNSTILE CAPTCHA -->
+            <div class="auth-form-group">
+              <label class="auth-label"> Security Verification </label>
+
+              <div
+                class="cf-turnstile"
+                data-sitekey="your-turnstile-site-key"
+                data-callback="onLoginTurnstileSuccess"
+                data-expired-callback="onLoginTurnstileExpired"
+                data-error-callback="onLoginTurnstileError"
+                data-theme="light"
+              ></div>
+            </div>
+
+            <button type="submit" class="auth-button" id="loginButton">
+              Login to Your Account
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </form>
+
+          <div class="auth-divider" style="margin: 25px 0">
+            New to TalentBridge AI?
+          </div>
+
+          <div class="auth-role-links">
+            <a href="register-student.html" class="auth-role-link">
+              <i class="fas fa-user-graduate"></i>
+              Student
+            </a>
+
+            <a href="register-recruiter.html" class="auth-role-link">
+              <i class="fas fa-building"></i>
+              Recruiter
+            </a>
+          </div>
+
+          <p class="auth-switch-text">
+            Don't have an account?
+            <a href="register-student.html">Create an account</a>
+          </p>
+
+          <a href="index.html" class="auth-back-link">
+            <i class="fas fa-arrow-left"></i>
+            Back to Homepage
+          </a>
+        </div>
+      </section>
+
+      <!-- BRANDING PANEL -->
+      <section class="auth-visual-section">
+        <div class="auth-visual-decoration auth-decoration-one"></div>
+        <div class="auth-visual-decoration auth-decoration-two"></div>
+
+        <div class="auth-visual-content">
+          <span class="auth-visual-tag">
+            <i class="fas fa-sparkles"></i>
+            Your Future Starts Here
+          </span>
+
+          <h2>Connect Your Skills. Discover Your Opportunities.</h2>
+
+          <p>
+            Access intelligent career insights, personalized development plans,
+            and meaningful professional opportunities through TalentBridge AI.
+          </p>
+
+          <div class="auth-benefits">
+            <div class="auth-benefit">
+              <div class="auth-benefit-icon">
+                <i class="fas fa-file-alt"></i>
+              </div>
+
+              <div>
+                <strong>AI-Powered Resume Analysis</strong>
+                <span>Understand your skills and improve your profile.</span>
+              </div>
+            </div>
+
+            <div class="auth-benefit">
+              <div class="auth-benefit-icon">
+                <i class="fas fa-bullseye"></i>
+              </div>
+
+              <div>
+                <strong>Intelligent Job Matching</strong>
+                <span>
+                  Discover opportunities that match your qualifications.
+                </span>
+              </div>
+            </div>
+
+            <div class="auth-benefit">
+              <div class="auth-benefit-icon">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+
+              <div>
+                <strong>Personalized Career Growth</strong>
+                <span>Build skills and move toward your career goals.</span>
+              </div>
+            </div>
+
+            <div class="auth-benefit">
+              <div class="auth-benefit-icon">
+                <i class="fas fa-users"></i>
+              </div>
+
+              <div>
+                <strong>Smarter Recruitment</strong>
+                <span>Help employers discover qualified candidates.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- LOGIN FUNCTIONALITY -->
+    <script>
+      const loginForm = document.getElementById("loginForm");
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+      const rememberMe = document.getElementById("rememberMe");
+      const loginButton = document.getElementById("loginButton");
+      const loginMessage = document.getElementById("loginMessage");
+      const togglePassword = document.getElementById("togglePassword");
+
+      // Session storage keys
+      const SESSION_KEY = "talentbridge_session";
+      const USER_KEY = "talentbridge_user";
+
+      // Store the CAPTCHA token
+      let captchaToken = null;
+
+      // Cloudflare Turnstile success callback
+      window.onLoginTurnstileSuccess = function (token) {
+        captchaToken = token;
+        clearMessage();
+      };
+
+      // CAPTCHA expiration callback
+      window.onLoginTurnstileExpired = function () {
+        captchaToken = null;
+        showMessage("Security verification expired. Please complete it again.");
+      };
+
+      // CAPTCHA error callback
+      window.onLoginTurnstileError = function () {
+        captchaToken = null;
+        showMessage(
+          "Security verification failed to load. Please refresh the page.",
+        );
+      };
+
+      // Display messages
+      function showMessage(message, type = "error") {
+        loginMessage.textContent = message;
+        loginMessage.className = `auth-message ${type} show`;
+      }
+
+      // Clear messages
+      function clearMessage() {
+        loginMessage.textContent = "";
+        loginMessage.className = "auth-message";
+      }
+
+      // Password visibility
+      togglePassword.addEventListener("click", () => {
+        const isPassword = passwordInput.type === "password";
+
+        passwordInput.type = isPassword ? "text" : "password";
+
+        togglePassword.innerHTML = isPassword
+          ? '<i class="fas fa-eye-slash"></i>'
+          : '<i class="fas fa-eye"></i>';
+
+        togglePassword.setAttribute(
+          "aria-label",
+          isPassword ? "Hide password" : "Show password",
+        );
+
+        togglePassword.setAttribute("aria-pressed", String(isPassword));
+      });
+
+      // Save session based on Remember me selection
+      function saveSession(session, user) {
+        localStorage.removeItem(SESSION_KEY);
+        localStorage.removeItem(USER_KEY);
+
+        sessionStorage.removeItem(SESSION_KEY);
+        sessionStorage.removeItem(USER_KEY);
+
+        const storage = rememberMe.checked ? localStorage : sessionStorage;
+
+        storage.setItem(SESSION_KEY, JSON.stringify(session));
+        storage.setItem(USER_KEY, JSON.stringify(user));
+      }
+
+      // Reset CAPTCHA after unsuccessful authentication
+      function resetLoginCaptcha() {
+        captchaToken = null;
+
+        if (window.turnstile) {
+          window.turnstile.reset();
+        }
+      }
+
+      // Login submission
+      loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        clearMessage();
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!email || !password) {
+          showMessage("Please enter your email and password.");
+          return;
+        }
+
+        if (!captchaToken) {
+          showMessage("Please complete the security verification.");
+          return;
+        }
+
+        // Disable button during authentication
+        loginButton.disabled = true;
+        loginButton.innerHTML =
+          '<i class="fas fa-spinner fa-spin"></i> Signing In...';
+
+        try {
+          const response = await fetch("/api/login", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              email,
+              password,
+              captchaToken,
+            }),
+          });
+
+          const result = await response.json();
+
+          if (!response.ok || !result.success) {
+            showMessage(result.error || "Login failed. Please try again.");
+
+            resetLoginCaptcha();
+            return;
+          }
+
+          if (!result.session || !result.user) {
+            showMessage("The server returned an incomplete login response.");
+
+            resetLoginCaptcha();
+            return;
+          }
+
+          // Store authenticated session
+          saveSession(result.session, result.user);
+
+          showMessage("Login successful! Redirecting...", "success");
+
+          // Redirect according to trusted account role
+          if (result.user.role === "student") {
+            window.location.href = "student-dashboard.html";
+          } else if (result.user.role === "recruiter") {
+            window.location.href = "recruiter-dashboard.html";
+          } else if (result.user.role === "admin") {
+            window.location.href = "admin-dashboard.html";
+          } else {
+            localStorage.removeItem(SESSION_KEY);
+            localStorage.removeItem(USER_KEY);
+            sessionStorage.removeItem(SESSION_KEY);
+            sessionStorage.removeItem(USER_KEY);
+
+            showMessage("Your account does not have access to this platform.");
+
+            resetLoginCaptcha();
+          }
+        } catch (error) {
+          console.error("Login Error:", error);
+
+          showMessage("Unable to connect to the server. Please try again.");
+
+          resetLoginCaptcha();
+        } finally {
+          loginButton.disabled = false;
+          loginButton.innerHTML =
+            'Login to Your Account <i class="fas fa-arrow-right"></i>';
+        }
+      });
+    </script>
+  </body>
+</html>

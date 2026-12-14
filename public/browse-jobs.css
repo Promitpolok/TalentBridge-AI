@@ -1,0 +1,625 @@
+/* =========================================
+   TALENTBRIDGE AI - BROWSE JOBS
+========================================= */
+
+.jobs-welcome-section {
+  background: linear-gradient(120deg, #3a0ca3, #7209b7);
+  color: #ffffff;
+  padding: 34px 38px;
+  border-radius: 16px;
+  margin-bottom: 28px;
+}
+
+.jobs-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  opacity: 0.9;
+  margin-bottom: 12px;
+}
+
+.jobs-welcome-section h2 {
+  font-size: 27px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.jobs-welcome-section p {
+  max-width: 650px;
+  font-size: 14px;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* SEARCH SECTION */
+
+.jobs-search-section {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 14px;
+  margin-bottom: 28px;
+}
+
+.jobs-search-box {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: #f7f7fb;
+  border: 1px solid #e8e7ef;
+  border-radius: 9px;
+  padding: 0 17px;
+  height: 50px;
+}
+
+.jobs-search-box i {
+  color: #77748b;
+  font-size: 15px;
+}
+
+.jobs-search-box input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #25233a;
+  font-size: 14px;
+}
+
+.jobs-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 17px;
+}
+
+.jobs-filter-row select,
+.jobs-filter-row input {
+  flex: 1;
+  min-width: 0;
+  height: 43px;
+  padding: 0 13px;
+  border: 1px solid #e8e7ef;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #454258;
+  font-size: 13px;
+  outline: none;
+}
+
+.jobs-filter-row select:focus,
+.jobs-filter-row input:focus,
+.jobs-search-box:focus-within {
+  border-color: #3a0ca3;
+}
+
+.jobs-filter-row button {
+  height: 43px;
+  padding: 0 15px;
+  border: none;
+  border-radius: 8px;
+  background: #f0edfa;
+  color: #3a0ca3;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.jobs-filter-row button:hover {
+  background: #e6e0f8;
+}
+
+/* RESULTS HEADER */
+
+.jobs-results-section {
+  margin-bottom: 35px;
+}
+
+.jobs-results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 19px;
+}
+
+.jobs-results-heading h2 {
+  color: #25233a;
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.jobs-results-heading p {
+  color: #858298;
+  font-size: 13px;
+}
+
+.jobs-results-heading button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e8e7ef;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #3a0ca3;
+  cursor: pointer;
+}
+
+.jobs-results-heading button:hover {
+  background: #f3f0fc;
+}
+
+/* JOB CARDS */
+
+.jobs-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.job-card {
+  background: #ffffff;
+  border: 1px solid #ecebf2;
+  border-radius: 13px;
+  padding: 23px;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.job-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 22px rgba(38, 25, 75, 0.07);
+}
+
+.job-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.job-company-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 10px;
+  background: #f0edfa;
+  color: #3a0ca3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.job-type-badge {
+  display: inline-block;
+  background: #f0edfa;
+  color: #3a0ca3;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.job-card h3 {
+  color: #25233a;
+  font-size: 17px;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.job-company-name {
+  color: #68657a;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.job-meta span {
+  color: #77748b;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.job-meta i {
+  color: #3a0ca3;
+}
+
+.job-description {
+  color: #77748b;
+  font-size: 13px;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.job-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 19px;
+}
+
+.job-skill-tag {
+  background: #f5f4f9;
+  color: #555169;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.job-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 15px;
+  border-top: 1px solid #f0eff4;
+}
+
+.job-posted-date {
+  color: #8a879a;
+  font-size: 11px;
+}
+
+.job-apply-button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 15px;
+  background: #3a0ca3;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.job-apply-button:hover {
+  background: #2e0985;
+}
+
+/* LOADING, EMPTY AND ERROR STATES */
+
+.jobs-loading,
+.jobs-empty,
+.jobs-error {
+  grid-column: 1 / -1;
+  background: #ffffff;
+  padding: 45px 20px;
+  border-radius: 12px;
+  text-align: center;
+  color: #858298;
+  font-size: 14px;
+}
+
+.jobs-loading i {
+  margin-right: 8px;
+  color: #3a0ca3;
+}
+
+.jobs-empty i,
+.jobs-error i {
+  display: block;
+  font-size: 30px;
+  color: #aaa5bd;
+  margin-bottom: 13px;
+}
+
+.jobs-message {
+  padding: 12px 15px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: #fff4e5;
+  color: #8b5700;
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .jobs-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .jobs-welcome-section {
+    padding: 26px 22px;
+  }
+
+  .jobs-welcome-section h2 {
+    font-size: 23px;
+  }
+
+  .jobs-filter-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .jobs-filter-row select,
+  .jobs-filter-row input,
+  .jobs-filter-row button {
+    width: 100%;
+  }
+
+  .jobs-search-section {
+    padding: 17px;
+  }
+
+  .job-card {
+    padding: 18px;
+  }
+}
+
+/* =========================================
+   JOB APPLICATION MODAL
+========================================= */
+
+.application-modal[hidden] {
+  display: none;
+}
+
+.application-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.application-modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 18, 45, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+.application-modal-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 15px 50px rgba(20, 10, 50, 0.2);
+}
+
+.application-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding-bottom: 22px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #eeeaf5;
+}
+
+.application-modal-eyebrow {
+  display: block;
+  color: #3a0ca3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 9px;
+}
+
+.application-modal-header h2 {
+  color: #25233a;
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.application-modal-header p {
+  color: #858298;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.application-modal-close {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 8px;
+  background: #f3f0fa;
+  color: #3a0ca3;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.application-modal-close:hover {
+  background: #e8e1f8;
+}
+
+.application-form-group {
+  margin-bottom: 22px;
+}
+
+/* Resume selection options */
+.resume-option-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.resume-option-selector label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+  padding: 11px 13px;
+  border: 1px solid #e5e2ed;
+  border-radius: 8px;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.resume-option-selector input {
+  accent-color: #3a0ca3;
+  cursor: pointer;
+}
+
+.application-form-group input[type="file"] {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #e5e2ed;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #454258;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.application-form-group label {
+  display: block;
+  color: #302d43;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.application-form-group label span {
+  color: #8a879a;
+  font-weight: 400;
+}
+
+.application-form-group label span:first-child {
+  color: #d93045;
+}
+
+.application-form-group select,
+.application-form-group textarea {
+  width: 100%;
+  border: 1px solid #e5e2ed;
+  border-radius: 8px;
+  padding: 12px 13px;
+  background: #ffffff;
+  color: #454258;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.application-form-group select {
+  height: 46px;
+}
+
+.application-form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.application-form-group select:focus,
+.application-form-group textarea:focus {
+  border-color: #3a0ca3;
+}
+
+.application-form-group small {
+  display: block;
+  color: #89869a;
+  font-size: 11px;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+#applicationFormMessage {
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#applicationFormMessage.success {
+  background: #eaf8ef;
+  color: #207544;
+}
+
+#applicationFormMessage.error {
+  background: #fff0f0;
+  color: #bd3030;
+}
+
+.application-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 11px;
+  padding-top: 18px;
+  border-top: 1px solid #eeeaf5;
+}
+
+.application-cancel-btn,
+.application-submit-btn {
+  min-height: 42px;
+  padding: 0 17px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.application-cancel-btn {
+  background: #f1eff6;
+  color: #555169;
+}
+
+.application-cancel-btn:hover {
+  background: #e7e4ef;
+}
+
+.application-submit-btn {
+  background: #3a0ca3;
+  color: #ffffff;
+}
+
+.application-submit-btn:hover {
+  background: #2e0985;
+}
+
+.application-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .application-modal {
+    padding: 12px;
+  }
+
+  .application-modal-content {
+    padding: 22px 18px;
+  }
+
+  .application-modal-header h2 {
+    font-size: 18px;
+  }
+
+  .application-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .application-cancel-btn,
+  .application-submit-btn {
+    width: 100%;
+  }
+}

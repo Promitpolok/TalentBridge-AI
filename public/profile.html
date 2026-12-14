@@ -1,81 +1,304 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Profile</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-</head>
-<body>
-    <div class="sidebar">
-        <div>
-            <div class="logo-container"><i class="fa-solid fa-user"></i></div>
-            <ul class="nav-links">
-                <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
-                <li><a href="assessment.html"><i class="fa-solid fa-file-contract"></i> Assessment</a></li>
-                <li class="active-page"><a href="profile.html" class="active"><i class="fa-solid fa-user"></i> Profile</a></li>
-                <li><a href="about.html"><i class="fa-solid fa-circle-info"></i> About</a></li>
-                <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
-            </ul>
-        </div>
-        <a href="#" class="logout-link"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a>
-    </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <div class="main-content">
-        <div class="top-bar">
-            <h2>My Profile & Career Goals</h2>
-            <div class="user-icon user-name-display">User</div>
+    <meta
+      name="description"
+      content="Manage your TalentBridge AI student profile and career goals."
+    />
+
+    <title>My Profile | TalentBridge AI</title>
+
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="profile.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i class="fas fa-bridge"></i>
         </div>
 
-        <div class="profile-layout">
-            <div class="profile-pic-card">
-                <h3>Profile Card</h3>
-                <div class="avatar-circle">
-                    User
+        <div class="brand-text">
+          <h2>TalentBridge <span>AI</span></h2>
+          <p>Student Portal</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="nav-links">
+          <a href="student-dashboard.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Overview</span>
+          </a>
+
+          <a href="profile.html" class="nav-item active">
+            <i class="fa-solid fa-user"></i>
+            <span>My Profile</span>
+          </a>
+
+          <a href="my-resumes.html" class="nav-item">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>My Resumes</span>
+          </a>
+
+          <a href="assessment.html" class="nav-item">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <span>Resume Assessment</span>
+          </a>
+
+          <a href="assessment-history.html" class="nav-item">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Analysis History</span>
+          </a>
+
+          <a href="chatbot.html" class="nav-item">
+            <i class="fa-solid fa-robot"></i>
+            <span>AI Career Assistant</span>
+          </a>
+
+          <div class="nav-item disabled" title="Coming soon">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Career Development</span>
+            <small>Soon</small>
+          </div>
+
+          <div class="nav-item disabled" title="Coming soon">
+            <i class="fa-solid fa-bookmark"></i>
+            <span>Saved Learning Plans</span>
+            <small>Soon</small>
+          </div>
+
+          <a href="browse-jobs.html" class="nav-item">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Browse Jobs</span>
+          </a>
+
+          <a href="my-applications.html" class="nav-item">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>My Applications</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-help">
+          <div class="help-icon">
+            <i class="fa-solid fa-circle-question"></i>
+          </div>
+
+          <div>
+            <strong>Need assistance?</strong>
+            <p>Use your AI Career Assistant.</p>
+          </div>
+        </div>
+
+        <a href="login.html" class="logout-link">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="page-heading">
+          <p class="breadcrumb">Student Portal / My Profile</p>
+          <h1>My Profile</h1>
+        </div>
+
+        <div class="top-actions">
+          <a
+            href="chatbot.html"
+            class="top-action-button"
+            title="AI Career Assistant"
+          >
+            <i class="fa-solid fa-robot"></i>
+          </a>
+
+          <a href="profile.html" class="user-profile">
+            <div class="user-avatar">
+              <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="user-details">
+              <strong class="user-name-display">Student</strong>
+              <span>Student Account</span>
+            </div>
+
+            <i class="fa-solid fa-chevron-down"></i>
+          </a>
+        </div>
+      </header>
+
+      <!-- Profile Content -->
+      <div class="profile-content">
+        <section class="profile-intro">
+          <div>
+            <h2>Personalize Your Profile</h2>
+            <p>
+              Keep your personal information and career goals up to date. This
+              helps TalentBridge AI provide more relevant career guidance.
+            </p>
+          </div>
+
+          <div class="profile-intro-icon">
+            <i class="fa-solid fa-user-gear"></i>
+          </div>
+        </section>
+
+        <div class="profile-grid">
+          <!-- Profile Summary -->
+          <section class="profile-summary-card">
+            <div class="profile-avatar">
+              <i class="fa-solid fa-user"></i>
+            </div>
+
+            <h2 id="profileDisplayName">Student</h2>
+            <p id="profileDisplayRole">Target role not added yet</p>
+
+            <div class="profile-summary-divider"></div>
+
+            <div class="profile-summary-info">
+              <div class="summary-info-item">
+                <i class="fa-solid fa-envelope"></i>
+                <span id="profileDisplayEmail">Loading email...</span>
+              </div>
+
+              <div class="summary-info-item">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span id="profileDisplayUniversity">
+                  University not added yet
+                </span>
+              </div>
+            </div>
+
+            <div class="profile-completion-note">
+              <i class="fa-solid fa-circle-info"></i>
+              <p>
+                Keep your profile updated to support your career development.
+              </p>
+            </div>
+          </section>
+
+          <!-- Profile Form -->
+          <section class="profile-form-card">
+            <div class="profile-section-heading">
+              <div>
+                <h2>Personal Information</h2>
+                <p>Update your personal and career information below.</p>
+              </div>
+
+              <div class="profile-heading-icon">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </div>
+            </div>
+
+            <form id="profileForm">
+              <div class="profile-form-grid">
+                <div class="profile-field">
+                  <label for="inputName">Full Name</label>
+                  <input
+                    type="text"
+                    id="inputName"
+                    name="full_name"
+                    placeholder="Enter your full name"
+                    maxlength="120"
+                    required
+                  />
                 </div>
-                <div style="width: 100%; font-size: 0.9rem; margin-bottom: 20px; text-align: center;">
-                    <p class="user-name-display" style="font-weight: bold; font-size: 1.2rem;">Student Name</p>
-                    <p>student@uni.edu</p>
+
+                <div class="profile-field">
+                  <label for="inputEmail">Email Address</label>
+                  <input
+                    type="email"
+                    id="inputEmail"
+                    name="email"
+                    placeholder="Your registered email"
+                    readonly
+                  />
+                  <small
+                    >Your registered account email cannot be changed
+                    here.</small
+                  >
                 </div>
-                
-                <input type="file" id="photoInput" style="display: none;" accept="image/*" onchange="uploadPhoto(this)">
-                <button class="btn-primary" style="background: #C4C4C4; color: black;" onclick="document.getElementById('photoInput').click()">
-                    Update Profile Photo
+
+                <div class="profile-field">
+                  <label for="inputRole">Target Career Role</label>
+                  <input
+                    type="text"
+                    id="inputRole"
+                    name="target_role"
+                    placeholder="e.g. Junior SQA Engineer"
+                    maxlength="150"
+                  />
+                </div>
+
+                <div class="profile-field">
+                  <label for="inputUniversity">University / Institution</label>
+                  <input
+                    type="text"
+                    id="inputUniversity"
+                    name="university"
+                    placeholder="Enter your university name"
+                    maxlength="200"
+                  />
+                </div>
+
+                <div class="profile-field full-width">
+                  <label for="inputCareerGoal">Long-term Career Goal</label>
+                  <textarea
+                    id="inputCareerGoal"
+                    name="career_goal"
+                    rows="5"
+                    maxlength="2000"
+                    placeholder="Describe your professional interests, career ambitions and long-term goals..."
+                  ></textarea>
+                  <small>Maximum 2,000 characters.</small>
+                </div>
+              </div>
+
+              <div class="profile-form-footer">
+                <p
+                  id="profileStatus"
+                  class="profile-status"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+
+                <button
+                  type="submit"
+                  id="saveProfileBtn"
+                  class="save-profile-button"
+                >
+                  <i class="fa-solid fa-floppy-disk"></i>
+                  Save Changes
                 </button>
-            </div>
-
-            <div class="card">
-                <h3>Personal Information</h3>
-                <form onsubmit="event.preventDefault(); saveProfile();">
-                    <div class="form-group">
-                        <label>Full Name</label>
-                        <input type="text" id="inputName" class="form-control" placeholder="Enter Name">
-                    </div>
-                    <div class="form-group">
-                        <label>Email</label>
-                        <input type="text" id="inputEmail" class="form-control" placeholder="Enter Email">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>Target Role</label>
-                        <input type="text" id="inputRole" class="form-control" placeholder="e.g. Junior Developer">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>University / Institution</label>
-                        <input type="text" class="form-control" placeholder="University Name">
-                    </div>
-
-                    <div class="form-group">
-                        <label>Long-term Career Goal</label>
-                        <textarea class="form-control" placeholder="Describe Your Long-Term Goal..."></textarea>
-                    </div>
-
-                    <button type="submit" class="btn-primary" style="background: #3A0CA3;">Save Changes</button>
-                </form>
-            </div>
+              </div>
+            </form>
+          </section>
         </div>
-    </div>
+
+        <footer class="profile-footer">
+          <span>TalentBridge AI Student Portal</span>
+          <span>Build your future with confidence.</span>
+        </footer>
+      </div>
+    </main>
+
     <script src="script.js"></script>
-</body>
+  </body>
 </html>

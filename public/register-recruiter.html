@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Register your company on TalentBridge AI and discover qualified engineering talent."
+    />
+
+    <title>Recruiter Registration | TalentBridge AI</title>
+
+    <link rel="stylesheet" href="auth.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Cloudflare Turnstile -->
+    <script
+      src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+      async
+      defer
+    ></script>
+  </head>
+
+  <body>
+    <main class="auth-page">
+      <!-- ================= REGISTRATION FORM ================= -->
+      <section class="auth-form-section">
+        <div class="auth-form-container">
+          <a href="index.html" class="auth-brand">
+            <div class="auth-brand-icon">
+              <i class="fas fa-bridge"></i>
+            </div>
+            <span>TalentBridge <span class="auth-brand-ai">AI</span></span>
+          </a>
+
+          <div class="auth-heading">
+            <h1>Join as a Recruiter</h1>
+            <p>
+              Create your company account and connect with qualified engineering
+              talent.
+            </p>
+          </div>
+
+          <div
+            class="auth-message"
+            id="registrationMessage"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+          <form class="auth-form" id="recruiterRegistrationForm">
+            <!-- Full name -->
+            <div class="auth-form-group">
+              <label for="fullName" class="auth-label"> Full Name </label>
+
+              <div class="auth-input-wrapper">
+                <i class="fas fa-user auth-input-icon"></i>
+
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  class="auth-input"
+                  placeholder="Enter your full name"
+                  autocomplete="name"
+                  maxlength="100"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Work email -->
+            <div class="auth-form-group">
+              <label for="email" class="auth-label"> Work Email Address </label>
+
+              <div class="auth-input-wrapper">
+                <i class="fas fa-envelope auth-input-icon"></i>
+
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="auth-input"
+                  placeholder="Enter your work email"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Company name -->
+            <div class="auth-form-group">
+              <label for="companyName" class="auth-label"> Company Name </label>
+
+              <div class="auth-input-wrapper">
+                <i class="fas fa-building auth-input-icon"></i>
+
+                <input
+                  type="text"
+                  id="companyName"
+                  name="companyName"
+                  class="auth-input"
+                  placeholder="Enter your company name"
+                  autocomplete="organization"
+                  maxlength="150"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Company website -->
+            <div class="auth-form-group">
+              <label for="companyWebsite" class="auth-label">
+                Company Website
+                <span style="color: #91899e; font-weight: 400">
+                  (Optional)
+                </span>
+              </label>
+
+              <div class="auth-input-wrapper">
+                <i class="fas fa-globe auth-input-icon"></i>
+
+                <input
+                  type="url"
+                  id="companyWebsite"
+                  name="companyWebsite"
+                  class="auth-input"
+                  placeholder="https://www.example.com"
+                  autocomplete="url"
+                />
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="auth-form-group">
+              <label for="password" class="auth-label"> Password </label>
+
+              <div class="auth-input-wrapper">
+                <i class="fas fa-lock auth-input-icon"></i>
+
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="auth-input"
+                  placeholder="Create a password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                />
+
+                <button
+                  type="button"
+                  class="auth-password-toggle"
+                  data-password-toggle="password"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+
+              <span class="auth-hint">
+                At least 8 characters, including uppercase, lowercase, a number,
+                and a symbol.
+              </span>
+            </div>
+
+            <!-- Confirm password -->
+            <div class="auth-form-group">
+              <label for="confirmPassword" class="auth-label">
+                Confirm Password
+              </label>
+
+              <div class="auth-input-wrapper">
+                <i class="fas fa-lock auth-input-icon"></i>
+
+                <input
+                  type="password"
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  class="auth-input"
+                  placeholder="Re-enter your password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                />
+
+                <button
+                  type="button"
+                  class="auth-password-toggle"
+                  data-password-toggle="confirmPassword"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Terms -->
+            <div class="auth-form-group">
+              <label class="auth-checkbox-label">
+                <input
+                  type="checkbox"
+                  id="acceptTerms"
+                  name="acceptTerms"
+                  required
+                />
+
+                <span>
+                  I agree to the
+                  <a href="#" id="termsLink">Terms and Conditions</a>
+                  and
+                  <a href="#" id="privacyLink">Privacy Policy</a>.
+                </span>
+              </label>
+            </div>
+
+            <!-- Recruiter approval notice -->
+            <div class="auth-message info show">
+              <strong>
+                <i class="fas fa-info-circle"></i>
+                Administrator Approval Required
+              </strong>
+              <p style="margin-top: 5px">
+                Recruiter accounts must be reviewed and approved by an
+                administrator before recruiter features become available.
+              </p>
+            </div>
+
+            <!-- Cloudflare Turnstile CAPTCHA -->
+            <div class="auth-form-group">
+              <label class="auth-label">Security Verification</label>
+
+              <div
+                id="turnstile-container"
+                class="cf-turnstile"
+                data-sitekey="your-turnstile-site-key"
+                data-callback="onRecruiterTurnstileSuccess"
+                data-expired-callback="onRecruiterTurnstileExpired"
+                data-error-callback="onRecruiterTurnstileError"
+                data-theme="light"
+              ></div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="auth-button" id="registerButton">
+              Create Recruiter Account
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </form>
+
+          <p class="auth-switch-text">
+            Already have an account?
+            <a href="login.html">Login here</a>
+          </p>
+
+          <a href="index.html" class="auth-back-link">
+            <i class="fas fa-arrow-left"></i>
+            Back to Homepage
+          </a>
+        </div>
+      </section>
+
+      <!-- ================= BRANDING PANEL ================= -->
+      <section class="auth-visual-section">
+        <div class="auth-visual-decoration auth-decoration-one"></div>
+        <div class="auth-visual-decoration auth-decoration-two"></div>
+
+        <div class="auth-visual-content">
+          <span class="auth-visual-tag">
+            <i class="fas fa-building"></i>
+            Recruiter Portal
+          </span>
+
+          <h2>Discover Talent. Build Your Team.</h2>
+
+          <p>
+            Connect with skilled engineering candidates, evaluate
+            qualifications, and make more informed recruitment decisions with
+            AI-powered insights.
+          </p>
+
+          <div class="auth-benefits">
+            <div class="auth-benefit">
+              <div class="auth-benefit-icon">
+                <i class="fas fa-users"></i>
+              </div>
+
+              <div>
+                <strong>Discover Qualified Candidates</strong>
+                <span
+                  >Explore applicants with relevant engineering skills.</span
+                >
+              </div>
+            </div>
+
+            <div class="auth-benefit">
+              <div class="auth-benefit-icon">
+                <i class="fas fa-chart-bar"></i>
+              </div>
+
+              <div>
+                <strong>AI-Powered Candidate Evaluation</strong>
+                <span
+                  >Review technical skills, education, and experience
+                  separately.</span
+                >
+              </div>
+            </div>
+
+            <div class="auth-benefit">
+              <div class="auth-benefit-icon">
+                <i class="fas fa-file-alt"></i>
+              </div>
+
+              <div>
+                <strong>Manage Applicant Resumes</strong>
+                <span
+                  >Review and evaluate resumes submitted by applicants.</span
+                >
+              </div>
+            </div>
+
+            <div class="auth-benefit">
+              <div class="auth-benefit-icon">
+                <i class="fas fa-bolt"></i>
+              </div>
+
+              <div>
+                <strong>Engineering Talent Specialization</strong>
+                <span
+                  >Discover talent in general engineering, renewable energy, and
+                  DC power systems.</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Frontend validation and password visibility -->
+    <script>
+      // Password visibility controls
+      document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const inputId = button.dataset.passwordToggle;
+          const input = document.getElementById(inputId);
+
+          const isPassword = input.type === "password";
+
+          input.type = isPassword ? "text" : "password";
+
+          button.innerHTML = isPassword
+            ? '<i class="fas fa-eye-slash"></i>'
+            : '<i class="fas fa-eye"></i>';
+
+          button.setAttribute(
+            "aria-label",
+            isPassword ? "Hide password" : "Show password",
+          );
+
+          button.setAttribute("aria-pressed", String(isPassword));
+        });
+      });
+
+      // Store the Cloudflare Turnstile token
+      let captchaToken = null;
+
+      // CAPTCHA success callback
+      window.onRecruiterTurnstileSuccess = function (token) {
+        captchaToken = token;
+      };
+
+      // CAPTCHA expiration callback
+      window.onRecruiterTurnstileExpired = function () {
+        captchaToken = null;
+        showMessage(
+          "Security verification expired. Please complete it again.",
+          "error",
+        );
+      };
+
+      // CAPTCHA error callback
+      window.onRecruiterTurnstileError = function () {
+        captchaToken = null;
+        showMessage(
+          "Security verification failed to load. Please refresh the page.",
+          "error",
+        );
+      };
+
+      // Reset CAPTCHA after unsuccessful registration
+      function resetRecruiterCaptcha() {
+        captchaToken = null;
+
+        if (window.turnstile) {
+          window.turnstile.reset();
+        }
+      }
+
+      // Recruiter registration validation
+      const registrationForm = document.getElementById(
+        "recruiterRegistrationForm",
+      );
+
+      const registrationMessage = document.getElementById(
+        "registrationMessage",
+      );
+
+      registrationForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        registrationMessage.className = "auth-message";
+        registrationMessage.textContent = "";
+
+        const fullName = document.getElementById("fullName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const companyName = document.getElementById("companyName").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+          document.getElementById("confirmPassword").value;
+        const website = document.getElementById("companyWebsite").value.trim();
+        const termsAccepted = document.getElementById("acceptTerms").checked;
+        const registerButton = document.getElementById("registerButton");
+
+        // Validate required fields
+        if (!fullName) {
+          showMessage("Please enter your full name.", "error");
+          return;
+        }
+
+        if (!email) {
+          showMessage("Please enter your work email address.", "error");
+          return;
+        }
+
+        if (!companyName) {
+          showMessage("Please enter your company name.", "error");
+          return;
+        }
+
+        // Validate optional company website
+        if (website) {
+          try {
+            const parsedWebsite = new URL(website);
+
+            if (
+              parsedWebsite.protocol !== "http:" &&
+              parsedWebsite.protocol !== "https:"
+            ) {
+              throw new Error("Invalid website protocol");
+            }
+          } catch {
+            showMessage(
+              "Please enter a valid company website URL, including https://.",
+              "error",
+            );
+            return;
+          }
+        }
+
+        // Validate password
+        if (password.length < 8) {
+          showMessage("Password must contain at least 8 characters.", "error");
+          return;
+        }
+
+        const strongPassword =
+          /[A-Z]/.test(password) &&
+          /[a-z]/.test(password) &&
+          /[0-9]/.test(password) &&
+          /[^A-Za-z0-9]/.test(password);
+
+        if (!strongPassword) {
+          showMessage(
+            "Please include uppercase, lowercase, a number, and a symbol in your password.",
+            "error",
+          );
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          showMessage("Passwords do not match.", "error");
+          return;
+        }
+
+        if (!termsAccepted) {
+          showMessage(
+            "Please accept the Terms and Conditions and Privacy Policy.",
+            "error",
+          );
+          return;
+        }
+
+        // Validate CAPTCHA
+        if (!captchaToken) {
+          showMessage("Please complete the security verification.", "error");
+          return;
+        }
+
+        // Prevent duplicate submissions
+        registerButton.disabled = true;
+        registerButton.innerHTML =
+          'Creating Account <i class="fas fa-spinner fa-spin"></i>';
+
+        try {
+          const response = await fetch("/api/register/recruiter", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              fullName,
+              email,
+              companyName,
+              companyWebsite: website,
+              password,
+              confirmPassword,
+              termsAccepted,
+              captchaToken,
+            }),
+          });
+
+          const result = await response.json();
+
+          if (!response.ok || !result.success) {
+            const errorMessage =
+              response.status === 429
+                ? "Too many registration or confirmation email requests. Please wait before trying again."
+                : result.error ||
+                  "Recruiter registration failed. Please try again.";
+
+            showMessage(errorMessage, "error");
+
+            registrationMessage.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+
+            resetRecruiterCaptcha();
+            return;
+          }
+
+          showMessage(
+            result.message || "Your recruiter registration has been received.",
+            "success",
+          );
+
+          registrationMessage.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+          });
+
+          registrationForm.reset();
+          resetRecruiterCaptcha();
+        } catch (error) {
+          console.error("Recruiter registration error:", error);
+
+          showMessage(
+            "Unable to connect to the server. Please try again.",
+            "error",
+          );
+
+          resetRecruiterCaptcha();
+        } finally {
+          registerButton.disabled = false;
+          registerButton.innerHTML =
+            'Create Recruiter Account <i class="fas fa-arrow-right"></i>';
+        }
+      });
+
+      function showMessage(message, type) {
+        registrationMessage.textContent = message;
+
+        registrationMessage.className = "auth-message show " + type;
+      }
+    </script>
+  </body>
+</html>

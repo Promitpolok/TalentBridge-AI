@@ -1,0 +1,492 @@
+/* =========================================
+   TALENTBRIDGE AI - MY APPLICATIONS
+========================================= */
+
+/* WELCOME SECTION */
+
+.applications-welcome {
+  background: linear-gradient(120deg, #3a0ca3, #7209b7);
+  color: #ffffff;
+  padding: 34px 38px;
+  border-radius: 16px;
+  margin-bottom: 28px;
+}
+
+.applications-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  opacity: 0.9;
+  margin-bottom: 12px;
+}
+
+.applications-welcome h2 {
+  font-size: 27px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.applications-welcome p {
+  max-width: 650px;
+  font-size: 14px;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* STATISTICS */
+
+.application-statistics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.application-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 13px;
+  min-width: 0;
+}
+
+.application-stat-icon {
+  width: 47px;
+  height: 47px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  font-size: 19px;
+}
+
+.total-icon {
+  background: #eee9ff;
+  color: #3a0ca3;
+}
+
+.pending-icon {
+  background: #fff4df;
+  color: #d58a00;
+}
+
+.reviewing-icon {
+  background: #e7f1ff;
+  color: #2672c9;
+}
+
+.shortlisted-icon {
+  background: #e8f8ef;
+  color: #16864b;
+}
+
+.rejected-icon {
+  background: #ffe9e9;
+  color: #c03939;
+}
+
+.accepted-icon {
+  background: #e5f7ed;
+  color: #117a42;
+}
+
+.application-stat-card p {
+  color: #77748b;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.application-stat-card h3 {
+  color: #25233a;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+/* APPLICATION HISTORY */
+
+.applications-history-section {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 14px;
+  margin-bottom: 28px;
+}
+
+.applications-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.applications-section-heading h2 {
+  color: #25233a;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.applications-section-heading p {
+  color: #88859a;
+  font-size: 13px;
+}
+
+.applications-section-heading button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background: #f0edfa;
+  color: #3a0ca3;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.applications-section-heading button:hover {
+  background: #e6e0f8;
+}
+
+/* SEARCH AND FILTER */
+
+.applications-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.applications-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  height: 44px;
+  padding: 0 14px;
+  background: #f7f7fb;
+  border: 1px solid #e8e7ef;
+  border-radius: 8px;
+}
+
+.applications-search i {
+  color: #77748b;
+  font-size: 14px;
+}
+
+.applications-search input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #25233a;
+  font-size: 13px;
+}
+
+.applications-filter-row select {
+  width: 185px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #e8e7ef;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #454258;
+  font-size: 13px;
+  outline: none;
+}
+
+.applications-search:focus-within,
+.applications-filter-row select:focus {
+  border-color: #3a0ca3;
+}
+
+/* APPLICATION LIST */
+
+.applications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.application-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid #eeedf3;
+  border-radius: 11px;
+  transition: background 0.2s ease;
+}
+
+.application-card:hover {
+  background: #faf9ff;
+}
+
+.application-card-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.application-card-main h3 {
+  color: #25233a;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.application-company {
+  color: #5f5c70;
+  font-size: 13px;
+  margin-bottom: 11px;
+}
+
+.application-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: #88859a;
+  font-size: 12px;
+}
+
+.application-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.application-card-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.application-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-submitted {
+  background: #fff4df;
+  color: #a86c00;
+}
+
+.status-reviewing {
+  background: #e7f1ff;
+  color: #2672c9;
+}
+
+.status-shortlisted {
+  background: #e8f8ef;
+  color: #16864b;
+}
+
+.status-rejected {
+  background: #ffe9e9;
+  color: #c03939;
+}
+
+.status-accepted {
+  background: #e5f7ed;
+  color: #117a42;
+}
+
+.application-date {
+  color: #88859a;
+  font-size: 11px;
+}
+
+/* LOADING, EMPTY AND ERROR STATES */
+
+.applications-loading,
+.applications-empty,
+.applications-error {
+  padding: 40px 20px;
+  text-align: center;
+  color: #77748b;
+  font-size: 14px;
+}
+
+.applications-loading i {
+  margin-right: 8px;
+  color: #3a0ca3;
+}
+
+.applications-empty i,
+.applications-error i {
+  display: block;
+  font-size: 32px;
+  margin-bottom: 14px;
+}
+
+.applications-empty i {
+  color: #aaa5c2;
+}
+
+.applications-error i {
+  color: #d9534f;
+}
+
+.applications-empty h3,
+.applications-error h3 {
+  color: #25233a;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.applications-empty p,
+.applications-error p {
+  color: #88859a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* MESSAGE */
+
+.applications-message {
+  padding: 12px 15px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.applications-message.error {
+  background: #fff0f0;
+  color: #bd3535;
+}
+
+/* BROWSE MORE */
+
+.applications-browse-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #ffffff;
+  padding: 23px 25px;
+  border-radius: 13px;
+  margin-bottom: 30px;
+}
+
+.applications-browse-more h3 {
+  color: #25233a;
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.applications-browse-more p {
+  color: #88859a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.applications-browse-more a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 17px;
+  border-radius: 8px;
+  background: #3a0ca3;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.applications-browse-more a:hover {
+  background: #2d087f;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+  .application-statistics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .applications-welcome {
+    padding: 25px 22px;
+  }
+
+  .applications-welcome h2 {
+    font-size: 22px;
+  }
+
+  .application-statistics {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .application-stat-card {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .application-stat-icon {
+    width: 39px;
+    height: 39px;
+    font-size: 16px;
+  }
+
+  .application-stat-card h3 {
+    font-size: 21px;
+  }
+
+  .applications-history-section {
+    padding: 18px;
+  }
+
+  .applications-filter-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .applications-filter-row select {
+    width: 100%;
+  }
+
+  .application-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .application-card-side {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .applications-browse-more {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 380px) {
+  .application-statistics {
+    grid-template-columns: 1fr;
+  }
+}

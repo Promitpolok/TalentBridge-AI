@@ -1,0 +1,516 @@
+/* =========================================
+   TALENTBRIDGE AI - MY RESUMES
+========================================= */
+
+.resume-page-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 35px;
+}
+
+/* INTRODUCTION */
+
+.resume-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px 32px;
+  background: linear-gradient(120deg, #3a0ca3, #7209b7);
+  border-radius: 16px;
+  color: #ffffff;
+}
+
+.resume-intro h2 {
+  margin: 0 0 9px;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.resume-intro p {
+  max-width: 650px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.resume-intro-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 32px;
+}
+
+/* GENERAL CARDS */
+
+.resume-card {
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #edeaf3;
+  border-radius: 15px;
+  box-shadow: 0 3px 15px rgba(37, 33, 59, 0.035);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.section-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #f0eafb;
+  color: #3a0ca3;
+  font-size: 19px;
+}
+
+.section-heading h2 {
+  margin: 0 0 5px;
+  color: #25213b;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.section-heading p {
+  margin: 0;
+  color: #77738b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* UPLOAD AREA */
+
+.upload-card {
+  padding-bottom: 22px;
+}
+
+.upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 22px;
+  padding: 35px 20px;
+  border: 2px dashed #d9d0ec;
+  border-radius: 13px;
+  background: #fbfaff;
+  text-align: center;
+}
+
+.upload-file-icon {
+  margin-bottom: 14px;
+  color: #7209b7;
+  font-size: 39px;
+}
+
+.upload-area h3 {
+  margin: 0 0 7px;
+  color: #25213b;
+  font-size: 17px;
+}
+
+.upload-area p {
+  margin: 0 0 19px;
+  color: #77738b;
+  font-size: 13px;
+}
+
+.primary-button,
+.upload-button,
+.refresh-button,
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.primary-button {
+  padding: 11px 19px;
+  background: #f0eafb;
+  color: #3a0ca3;
+}
+
+.primary-button:hover {
+  background: #e5dcf8;
+}
+
+.upload-button {
+  margin-top: 18px;
+  padding: 12px 21px;
+  background: #3a0ca3;
+  color: #ffffff;
+}
+
+.upload-button:hover:not(:disabled) {
+  background: #2d087f;
+  transform: translateY(-1px);
+}
+
+.upload-button:disabled,
+.primary-button:disabled,
+.refresh-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.selected-files {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 540px;
+  gap: 8px;
+  margin-top: 17px;
+  color: #77738b;
+  font-size: 12px;
+  text-align: left;
+}
+
+.selected-file-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #edeaf3;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.selected-file-item i {
+  color: #dc3545;
+  font-size: 17px;
+}
+
+.selected-file-item span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #25213b;
+  font-weight: 500;
+}
+
+.selected-file-item small {
+  flex-shrink: 0;
+  color: #77738b;
+}
+
+/* STATUS MESSAGES */
+
+.status-message {
+  margin-top: 14px;
+  color: #77738b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.status-message.success {
+  color: #198754;
+}
+
+.status-message.error {
+  color: #dc3545;
+}
+
+/* RESUME LIST */
+
+.resume-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.refresh-button {
+  padding: 10px 14px;
+  background: #f0eafb;
+  color: #3a0ca3;
+}
+
+.refresh-button:hover {
+  background: #e5dcf8;
+}
+
+.resume-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.resume-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  border: 1px solid #edeaf3;
+  border-radius: 12px;
+  background: #ffffff;
+  transition: 0.2s ease;
+}
+
+.resume-item:hover {
+  border-color: #d9ccef;
+  box-shadow: 0 3px 12px rgba(58, 12, 163, 0.05);
+}
+
+.resume-file-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #fff0f0;
+  color: #dc3545;
+  font-size: 21px;
+}
+
+.resume-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.resume-details h3 {
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
+  color: #25213b;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.resume-details p {
+  margin: 0;
+  color: #77738b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.resume-details p span {
+  padding: 0 5px;
+}
+
+.resume-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.action-button {
+  padding: 9px 12px;
+}
+
+.download-button {
+  background: #f0eafb;
+  color: #3a0ca3;
+}
+
+.download-button:hover {
+  background: #e5dcf8;
+}
+
+.delete-button {
+  background: #fff0f0;
+  color: #dc3545;
+}
+
+.delete-button:hover {
+  background: #ffe0e0;
+}
+
+/* EMPTY STATE */
+
+.empty-resumes {
+  padding: 35px 15px;
+  text-align: center;
+}
+
+.empty-resumes > i {
+  margin-bottom: 13px;
+  color: #b7aecb;
+  font-size: 38px;
+}
+
+.empty-resumes h3 {
+  margin: 0 0 7px;
+  color: #25213b;
+  font-size: 16px;
+}
+
+.empty-resumes p {
+  margin: 0;
+  color: #77738b;
+  font-size: 13px;
+}
+
+/* ASSESSMENT INFORMATION */
+
+.assessment-info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  padding: 23px 25px;
+  border: 1px solid #e8def8;
+  border-radius: 14px;
+  background: #faf8ff;
+}
+
+.assessment-info-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #f0eafb;
+  color: #7209b7;
+  font-size: 20px;
+}
+
+.assessment-info-card h2 {
+  margin: 1px 0 7px;
+  color: #25213b;
+  font-size: 16px;
+}
+
+.assessment-info-card p {
+  margin: 0 0 11px;
+  color: #77738b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.coming-soon-label {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #f0eafb;
+  color: #3a0ca3;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+  .resume-page-content {
+    gap: 18px;
+  }
+
+  .resume-intro {
+    padding: 23px;
+  }
+
+  .resume-intro h2 {
+    font-size: 20px;
+  }
+
+  .resume-card {
+    padding: 20px;
+  }
+
+  .resume-item {
+    flex-wrap: wrap;
+  }
+
+  .resume-details {
+    flex-basis: calc(100% - 65px);
+  }
+
+  .resume-actions {
+    width: 100%;
+    padding-left: 63px;
+  }
+
+  .resume-actions button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .resume-intro-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 24px;
+  }
+
+  .resume-intro p {
+    font-size: 12px;
+  }
+
+  .resume-list-heading {
+    align-items: flex-start;
+  }
+
+  .refresh-button {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .assessment-info-card {
+    padding: 18px;
+  }
+
+  .selected-file-item {
+    flex-wrap: wrap;
+  }
+}
+
+/* =========================================
+   FINAL SPACING AND BRANDING ADJUSTMENTS
+========================================= */
+
+/* Make the sidebar brand text more compact */
+.sidebar-brand h2 {
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+}
+
+.main-content > .topbar p {
+  margin-top: 6px;
+
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Give the page heading more breathing room */
+.main-content > .topbar {
+  box-sizing: border-box;
+  padding: 18px 24px;
+  min-height: 76px;
+}
+
+.main-content > .topbar h1 {
+  margin: 0 0 5px;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.main-content > .topbar p {
+  margin: 0;
+  line-height: 1.5;
+}

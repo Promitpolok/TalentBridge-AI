@@ -1,79 +1,396 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Assessment - Demand Report</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="AI-powered resume assessment, engineering skill analysis and personalized career recommendations."
+    />
+
+    <title>Resume Assessment | TalentBridge AI</title>
+
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="assessment.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<body>
-    <div class="sidebar">
-        <div>
-            <div class="logo-container"><i class="fa-solid fa-clipboard-list"></i></div>
-            <ul class="nav-links">
-                <li><a href="index.html"><i class="fa-solid fa-house"></i> Home</a></li>
-                <li class="active-page"><a href="assessment.html" class="active"><i class="fa-solid fa-file-contract"></i> Assessment</a></li>
-                <li><a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a></li>
-                <li><a href="about.html"><i class="fa-solid fa-circle-info"></i> About</a></li>
-                <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
-            </ul>
-        </div>
-        <a href="#" class="logout-link"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a>
-    </div>
+  </head>
 
-    <div class="main-content">
-        <div class="top-bar">
-            <div class="search-bar">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" placeholder="Search for skills...">
+  <body>
+    <!-- Student Portal Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i class="fas fa-bridge"></i>
+        </div>
+
+        <div class="brand-text">
+          <h2>TalentBridge <span>AI</span></h2>
+          <p>Student Portal</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="nav-links">
+          <a href="student-dashboard.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Overview</span>
+          </a>
+
+          <a href="profile.html" class="nav-item">
+            <i class="fa-solid fa-user"></i>
+            <span>My Profile</span>
+          </a>
+
+          <a href="my-resumes.html" class="nav-item">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>My Resumes</span>
+          </a>
+
+          <a href="assessment.html" class="nav-item active">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <span>Resume Assessment</span>
+          </a>
+
+          <a href="assessment-history.html" class="nav-item">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Analysis History</span>
+          </a>
+
+          <a href="chatbot.html" class="nav-item">
+            <i class="fa-solid fa-robot"></i>
+            <span>AI Career Assistant</span>
+          </a>
+
+          <div class="nav-item disabled" title="Coming soon">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Career Development</span>
+            <small>Soon</small>
+          </div>
+
+          <div class="nav-item disabled" title="Coming soon">
+            <i class="fa-solid fa-bookmark"></i>
+            <span>Saved Learning Plans</span>
+            <small>Soon</small>
+          </div>
+
+          <a href="browse-jobs.html" class="nav-item">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Browse Jobs</span>
+          </a>
+
+          <a href="my-applications.html" class="nav-item">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>My Applications</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-help">
+          <div class="help-icon">
+            <i class="fa-solid fa-circle-question"></i>
+          </div>
+
+          <div>
+            <strong>Need assistance?</strong>
+            <p>Use your AI Career Assistant.</p>
+          </div>
+        </div>
+
+        <a href="login.html" class="logout-link">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Navigation -->
+      <header class="top-bar">
+        <div class="page-heading">
+          <p class="breadcrumb">Student Portal / Resume Assessment</p>
+          <h1>Resume Assessment</h1>
+        </div>
+
+        <div class="top-actions">
+          <a
+            href="chatbot.html"
+            class="top-action-button"
+            title="AI Career Assistant"
+          >
+            <i class="fa-solid fa-robot"></i>
+          </a>
+
+          <a href="profile.html" class="user-profile">
+            <div class="user-avatar">
+              <i class="fa-solid fa-user"></i>
             </div>
-            <div class="user-icon user-name-display">User</div>
-        </div>
 
-        <div class="tabs-container">
-            <button class="tab-btn active" onclick="location.href='assessment.html'">1. Demand Report</button>
-            <button class="tab-btn" onclick="location.href='chatbot.html'">2. AI Chatbot</button>
-            <button class="tab-btn" onclick="location.href='saved_plans.html'">3. Saved Plans</button>
-        </div>
-
-        <div class="assessment-layout">
-            <div class="left-panel">
-                <h3>Skill Input & Analysis</h3>
-                <div class="upload-area">
-                    <div style="padding: 20px;">
-                        <i class="fa-solid fa-cloud-arrow-up" style="font-size: 40px; color: #666; margin-bottom: 10px;"></i>
-                        <p>Upload Resume (PDF)</p>
-                        <input type="file" id="resumeUpload" accept=".pdf" style="margin-top: 10px;">
-                    </div>
-                </div>
-                <p id="uploadStatus" style="font-size: 0.9rem; color: #555; margin-bottom: 20px;">The AI will analyze your PDF against real-time industry demand.</p>
-                <button id="analyzeBtn" class="btn-primary" onclick="analyzeResume()">Run AI Analysis</button>
+            <div class="user-details">
+              <strong class="user-name-display">Student</strong>
+              <span>Student Account</span>
             </div>
 
-            <div class="right-panel">
-                <div class="card" style="background-color: #F0F8FF;">
-                    <h3 style="text-align: center;">Skill Competency Breakdown</h3>
-                    <div style="display: flex; justify-content: center; align-items: center; margin: 20px 0;">
-                        <div style="width: 150px;">
-                            <canvas id="softSkillsChart"></canvas>
-                        </div>
-                        <div style="margin-left: 20px;">
-                            <h4>Soft Skills</h4>
-                            <p>Match Score: <span id="matchScoreDisplay">0%</span></p>
-                        </div>
-                    </div>
-                    <p style="text-align: center; font-size: 0.9rem;">Current Skills vs. Projected Demand</p>
-                    <canvas id="techSkillsChart" height="150"></canvas>
-                </div>
-
-                <h3>AI Recommendations</h3>
-                <div id="aiRecommendations" class="rec-list mt-20">
-                    <div class="rec-item">Upload a resume to see recommendations.</div>
-                </div>
-            </div>
+            <i class="fa-solid fa-chevron-down"></i>
+          </a>
         </div>
-    </div>
+      </header>
+
+      <!-- Assessment Content -->
+      <div class="dashboard-content assessment-content">
+        <!-- Introduction -->
+        <section class="assessment-intro">
+          <div>
+            <span class="assessment-eyebrow">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              AI-POWERED CAREER ANALYSIS
+            </span>
+
+            <h2>Understand Your Career Readiness</h2>
+
+            <p>
+              Select one of your uploaded resumes and your engineering
+              specialization. Our AI will evaluate your skills, identify skill
+              gaps and provide personalized career recommendations.
+            </p>
+          </div>
+        </section>
+
+        <!-- Assessment Setup -->
+        <section class="dashboard-card assessment-setup">
+          <div class="card-heading">
+            <div>
+              <h2>Start Your Assessment</h2>
+              <p>Choose your resume and engineering specialization.</p>
+            </div>
+
+            <i class="fa-solid fa-file-circle-check heading-icon"></i>
+          </div>
+
+          <!-- Resume Selection -->
+          <div class="assessment-field">
+            <label for="resumeSelect">
+              <i class="fa-solid fa-file-pdf"></i>
+              Select Your Resume
+            </label>
+
+            <select id="resumeSelect" required>
+              <option value="">Loading your resumes...</option>
+            </select>
+
+            <p class="field-help">
+              Choose a PDF already uploaded in your My Resumes section.
+            </p>
+
+            <div
+              id="resumeSelectionStatus"
+              class="field-status"
+              role="status"
+            ></div>
+
+            <a href="my-resumes.html" class="field-link">
+              <i class="fa-solid fa-folder-open"></i>
+              Manage My Resumes
+            </a>
+          </div>
+
+          <!-- Specialization Selection -->
+          <div class="assessment-field">
+            <label for="specializationSelect">
+              <i class="fa-solid fa-bullseye"></i>
+              Choose Your Engineering Specialization
+            </label>
+
+            <select id="specializationSelect" required>
+              <option value="">Select a specialization</option>
+
+              <option value="general_engineering">General Engineering</option>
+
+              <option value="renewable_energy">Renewable Energy Systems</option>
+
+              <option value="dc_power">DC Power Systems</option>
+            </select>
+
+            <p class="field-help">
+              The AI will evaluate your resume according to your selected
+              engineering field.
+            </p>
+          </div>
+
+          <!-- Assessment Button -->
+          <div class="assessment-action">
+            <button
+              type="button"
+              id="analyzeBtn"
+              class="secondary-button assessment-button"
+              disabled
+            >
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              Run AI Assessment
+            </button>
+
+            <p id="uploadStatus" class="assessment-status" role="status">
+              Select a resume and specialization to begin.
+            </p>
+          </div>
+        </section>
+
+        <!-- Assessment Results -->
+        <section id="assessmentResults" class="assessment-results" hidden>
+          <!-- Match Score -->
+          <div class="dashboard-card result-score-card">
+            <div class="card-heading">
+              <div>
+                <h2>Overall Resume Match</h2>
+                <p>Your estimated engineering career readiness score.</p>
+              </div>
+            </div>
+
+            <div class="score-display">
+              <div id="matchScoreDisplay" class="score-value">--%</div>
+              <p>AI Estimated Match Score</p>
+            </div>
+          </div>
+
+          <!-- ATS Compatibility Assessment -->
+          <div class="dashboard-card ats-compatibility-card">
+            <div class="card-heading">
+              <div>
+                <h2>ATS Compatibility Assessment</h2>
+                <p>
+                  Understand how well your resume is structured for Applicant
+                  Tracking Systems.
+                </p>
+              </div>
+            </div>
+
+            <div class="ats-score-overview">
+              <div class="ats-score-display">
+                <div id="atsScoreDisplay" class="ats-score-value">--%</div>
+                <p>Estimated ATS Compatibility</p>
+              </div>
+
+              <p id="atsSummary" class="ats-summary">
+                Your ATS compatibility assessment will appear here.
+              </p>
+            </div>
+
+            <div class="ats-criteria-section">
+              <h3>ATS Assessment Criteria</h3>
+
+              <div id="atsCriteriaList" class="ats-criteria-grid">
+                <p class="result-placeholder">
+                  ATS assessment criteria will appear here.
+                </p>
+              </div>
+            </div>
+
+            <div class="ats-improvements-section">
+              <h3>Recommended ATS Improvements</h3>
+
+              <div id="atsImprovements" class="result-list">
+                <p class="result-placeholder">
+                  Your ATS improvement suggestions will appear here.
+                </p>
+              </div>
+            </div>
+
+            <p class="ats-disclaimer">
+              This is an AI-generated compatibility estimate, not a guarantee of
+              successful parsing by every external ATS. Visual formatting cannot
+              be fully verified from extracted PDF text.
+            </p>
+          </div>
+
+          <!-- Skill Breakdown -->
+          <div class="dashboard-card result-skills-card">
+            <div class="card-heading">
+              <div>
+                <h2>Skill Competency Breakdown</h2>
+                <p>Understand your current skill strengths and gaps.</p>
+              </div>
+            </div>
+
+            <div class="skills-chart-grid">
+              <div class="chart-container">
+                <h3>Soft Skills</h3>
+                <canvas id="softSkillsChart"></canvas>
+              </div>
+
+              <div class="chart-container">
+                <h3>Technical Skills</h3>
+                <canvas id="techSkillsChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Missing Skills -->
+          <div class="dashboard-card">
+            <div class="card-heading">
+              <div>
+                <h2>Missing Skills & Skill Gaps</h2>
+                <p>Skills you may need to develop for your selected field.</p>
+              </div>
+            </div>
+
+            <div id="missingSkillsList" class="result-list">
+              <p class="result-placeholder">
+                Your missing skills will appear here after assessment.
+              </p>
+            </div>
+          </div>
+
+          <!-- Recommendations -->
+          <div class="dashboard-card">
+            <div class="card-heading">
+              <div>
+                <h2>Personalized AI Recommendations</h2>
+                <p>
+                  Practical suggestions to strengthen your engineering profile.
+                </p>
+              </div>
+            </div>
+
+            <div id="aiRecommendations" class="result-list">
+              <p class="result-placeholder">
+                Your personalized recommendations will appear here.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Initial Empty State -->
+        <section id="assessmentEmptyState" class="dashboard-card empty-state">
+          <div class="empty-icon">
+            <i class="fa-solid fa-chart-column"></i>
+          </div>
+
+          <h3>Your Assessment Results Will Appear Here</h3>
+
+          <p>
+            Complete the assessment setup above to receive your AI-powered
+            resume evaluation and personalized engineering career guidance.
+          </p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+          <span>© 2026 TalentBridge AI</span>
+          <span>Smart CV Evaluation & Career Guidance</span>
+        </footer>
+      </div>
+    </main>
+
     <script src="script.js"></script>
-</body>
+  </body>
 </html>

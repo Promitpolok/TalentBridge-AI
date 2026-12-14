@@ -1,0 +1,934 @@
+/* =====================================================
+   TALENTBRIDGE AI - ASSESSMENT HISTORY
+   Uses the Student Dashboard design system
+===================================================== */
+
+/* -------------------- 1. PAGE HEADER -------------------- */
+
+/* Match the Student Dashboard top bar */
+
+.main-content > .topbar {
+  min-height: 88px;
+  padding: 18px 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.main-content > .topbar h1 {
+  margin: 0;
+
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.4;
+}
+
+.main-content > .topbar p {
+  margin-top: 6px;
+
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* -------------------- 2. HISTORY PAGE CONTENT -------------------- */
+
+.history-page-content {
+  width: 100%;
+  max-width: 1600px;
+
+  margin: 0 auto;
+  padding: 30px 35px;
+}
+
+/* -------------------- 3. OVERVIEW CARDS -------------------- */
+
+.history-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.history-stat-card {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 19px;
+
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+
+  box-shadow: var(--shadow);
+}
+
+.history-stat-card .stat-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 11px;
+  font-size: 17px;
+}
+
+.history-stat-card .stat-icon.purple {
+  background: #f0eafb;
+  color: #6535b7;
+}
+
+.history-stat-card .stat-icon.green {
+  background: #e6f8ef;
+  color: #16a36a;
+}
+
+.history-stat-card .stat-icon.blue {
+  background: #e8eeff;
+  color: #4361ee;
+}
+
+.history-stat-card span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.history-stat-card h2 {
+  margin: 0;
+
+  color: var(--text-primary);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.3;
+
+  overflow-wrap: anywhere;
+}
+
+/* -------------------- 4. STATUS MESSAGE -------------------- */
+
+.history-status {
+  padding: 13px 16px;
+  margin-bottom: 20px;
+
+  border-radius: 9px;
+
+  background: #fff1f0;
+  color: #b42318;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.history-status[hidden],
+.history-empty[hidden],
+.assessment-detail[hidden] {
+  display: none !important;
+}
+
+/* -------------------- 5. HISTORY SECTION -------------------- */
+
+.history-section {
+  margin-bottom: 30px;
+
+  padding: 24px;
+
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 13px;
+
+  box-shadow: var(--shadow);
+}
+
+.history-section > .section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  margin-bottom: 20px;
+}
+
+.history-section .section-heading h2 {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+}
+
+.history-section .section-heading p {
+  margin-top: 6px;
+
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* New assessment button */
+
+.new-assessment-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 12px 17px;
+
+  background: var(--primary);
+  color: #ffffff;
+
+  border: none;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.new-assessment-button:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+/* -------------------- 6. HISTORY ITEMS -------------------- */
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 18px;
+
+  background: #faf9fc;
+
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+
+  transition: all 0.2s ease;
+}
+
+.history-item:hover {
+  border-color: #cfc0f3;
+  box-shadow: 0 4px 12px rgba(58, 12, 163, 0.06);
+}
+
+.history-item-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  min-width: 0;
+}
+
+.history-file-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: #f0eafb;
+  color: #6336bb;
+
+  font-size: 18px;
+}
+
+.history-item-info h3 {
+  margin: 0 0 6px;
+
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+}
+
+.history-item-info p {
+  margin: 0;
+
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.history-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  flex-shrink: 0;
+}
+
+.history-score {
+  text-align: center;
+}
+
+.history-score span {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--text-secondary);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.history-score strong {
+  color: var(--primary);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.view-details-button {
+  padding: 11px 14px;
+
+  background: var(--primary-soft);
+  color: var(--primary);
+
+  border: none;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  transition: all 0.2s ease;
+}
+
+.view-details-button:hover {
+  background: #e4d9fa;
+}
+
+/* -------------------- 7. EMPTY STATE -------------------- */
+
+.history-empty {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 55px;
+  height: 55px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 15px;
+
+  border-radius: 50%;
+
+  background: #f2edfb;
+  color: var(--primary-light);
+
+  font-size: 22px;
+}
+
+.history-empty h3 {
+  margin: 0 0 8px;
+
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.history-empty p {
+  max-width: 320px;
+
+  margin: 0 auto 20px;
+
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* -------------------- 8. ASSESSMENT DETAILS -------------------- */
+
+.assessment-detail {
+  margin-top: 28px;
+  margin-bottom: 30px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.detail-label {
+  display: block;
+  margin-bottom: 7px;
+
+  color: var(--primary-light);
+  font-size: 10px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.detail-heading h2 {
+  margin: 0 0 6px;
+
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 800;
+
+  overflow-wrap: anywhere;
+}
+
+.detail-heading p {
+  margin: 0;
+
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+.close-detail-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 11px 14px;
+
+  background: #f0edf5;
+  color: #51495d;
+
+  border: none;
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.close-detail-button:hover {
+  background: #e5dfea;
+}
+
+/* -------------------- 9. MATCH SCORE -------------------- */
+
+.detail-score-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 25px;
+
+  border-radius: 13px;
+
+  background: linear-gradient(115deg, #3a0ca3 0%, #5a20b5 60%, #7209b7 100%);
+
+  color: #ffffff;
+
+  box-shadow: 0 8px 20px rgba(58, 12, 163, 0.12);
+}
+
+.detail-score-card span {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-size: 11px;
+  opacity: 0.85;
+}
+
+.detail-score-card h2 {
+  margin: 0 0 7px;
+
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.detail-score-card p {
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.detail-score-icon {
+  padding-right: 12px;
+
+  font-size: 43px;
+  opacity: 0.8;
+}
+
+/* -------------------- 10. DETAIL CONTENT CARDS -------------------- */
+
+.detail-content-card {
+  min-width: 0;
+
+  padding: 22px;
+
+  background: var(--card-background);
+
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+
+  box-shadow: var(--shadow);
+}
+
+.detail-content-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 0 0 18px;
+
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.detail-content-card h3 i {
+  color: var(--primary-light);
+}
+
+/* -------------------- 11. SOFT SKILL PROGRESS -------------------- */
+
+.soft-skill-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.progress-label strong {
+  color: var(--primary);
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+
+  overflow: hidden;
+
+  background: #eeeaf3;
+  border-radius: 20px;
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+
+  background: var(--primary-light);
+  border-radius: 20px;
+
+  transition: width 0.3s ease;
+}
+
+/* -------------------- 12. TECHNICAL SKILLS -------------------- */
+
+.technical-skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.technical-skill-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.technical-skill-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  color: #51495d;
+  font-size: 11px;
+}
+
+.technical-skill-heading strong {
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.technical-skill-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.technical-skill-bar {
+  height: 7px;
+
+  overflow: hidden;
+
+  background: #eeeaf3;
+  border-radius: 20px;
+}
+
+.technical-skill-bar span {
+  display: block;
+  height: 100%;
+
+  border-radius: 20px;
+}
+
+.skill-current {
+  background: #6741c7;
+}
+
+.skill-demand {
+  background: #9a91aa;
+}
+
+.skill-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  margin-top: 15px;
+
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+.skill-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.skill-legend i {
+  width: 9px;
+  height: 9px;
+
+  display: inline-block;
+
+  border-radius: 50%;
+}
+
+.skill-legend .current-dot {
+  background: #6741c7;
+}
+
+.skill-legend .demand-dot {
+  background: #9a91aa;
+}
+
+/* -------------------- 13. MISSING SKILLS AND RECOMMENDATIONS -------------------- */
+
+.detail-list {
+  padding-left: 20px;
+  margin: 0;
+
+  color: #655e70;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.detail-list li {
+  padding-left: 4px;
+  margin-bottom: 8px;
+}
+
+.detail-list li::marker {
+  color: var(--primary-light);
+}
+
+/* -------------------- 14. LOGOUT BUTTON -------------------- */
+
+/* Keep the dashboard logout appearance when using a button */
+
+button.logout-link {
+  width: auto;
+
+  padding: 12px;
+
+  background: transparent;
+  color: #d14b5a;
+
+  border: none;
+  outline: none;
+  box-shadow: none;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+}
+
+button.logout-link:hover {
+  background: #fff0f1;
+}
+
+/* -------------------- 15. TABLET RESPONSIVENESS -------------------- */
+
+@media (max-width: 1100px) {
+  .history-page-content {
+    padding: 25px 22px;
+  }
+
+  .main-content > .topbar {
+    padding: 17px 22px;
+  }
+
+  .history-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* -------------------- 16. MOBILE RESPONSIVENESS -------------------- */
+
+@media (max-width: 760px) {
+  .main-content > .topbar {
+    min-height: 75px;
+    padding: 14px 16px;
+  }
+
+  .main-content > .topbar h1 {
+    font-size: 16px;
+  }
+
+  .history-page-content {
+    padding: 20px 15px;
+  }
+
+  .history-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .history-stat-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .history-stat-card .stat-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .history-stat-card h2 {
+    font-size: 19px;
+  }
+
+  .history-section {
+    padding: 17px;
+  }
+
+  .history-section > .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .new-assessment-button {
+    width: 100%;
+  }
+
+  .history-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .history-item-meta {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .detail-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .detail-score-card {
+    padding: 20px;
+  }
+
+  .detail-score-card h2 {
+    font-size: 30px;
+  }
+
+  .detail-score-icon {
+    font-size: 32px;
+  }
+
+  .detail-content-card {
+    padding: 17px;
+  }
+}
+
+/* -------------------- 17. SMALL MOBILE SCREENS -------------------- */
+
+@media (max-width: 480px) {
+  .history-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .history-item-meta {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .view-details-button {
+    width: 100%;
+  }
+
+  .detail-score-card {
+    padding: 17px;
+  }
+
+  .detail-score-card h2 {
+    font-size: 27px;
+  }
+
+  .detail-score-icon {
+    font-size: 28px;
+    padding-right: 0;
+  }
+
+  .technical-skill-heading {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .skill-legend {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* -------------------- 18. ATS HISTORY DETAILS -------------------- */
+
+.ats-history-overview {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.ats-history-overview strong {
+  flex-shrink: 0;
+  color: var(--primary);
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.ats-history-overview p {
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.ats-history-criteria {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.ats-history-criterion {
+  min-width: 0;
+  padding: 13px;
+  background: #faf9fc;
+  border-radius: 9px;
+}
+
+.ats-history-criterion h4 {
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ats-history-criterion strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--primary);
+  font-size: 13px;
+}
+
+.ats-history-criterion p {
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.ats-history-card > h4 {
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ats-history-disclaimer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .ats-history-criteria {
+    grid-template-columns: 1fr;
+  }
+
+  .ats-history-overview {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}

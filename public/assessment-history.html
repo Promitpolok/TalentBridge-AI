@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="View your previous TalentBridge AI resume assessments, match scores and personalized career recommendations."
+    />
+
+    <title>Assessment History | TalentBridge AI</title>
+
+    <!-- Shared dashboard styles -->
+    <link rel="stylesheet" href="dashboard.css" />
+
+    <!-- Assessment History styles -->
+    <link rel="stylesheet" href="assessment-history.css" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="dashboard-container">
+      <!-- SIDEBAR -->
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon">
+            <i class="fas fa-bridge"></i>
+          </div>
+
+          <div class="brand-text">
+            <h2>TalentBridge <span>AI</span></h2>
+            <p>Student Portal</p>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <p class="sidebar-label">MAIN MENU</p>
+
+          <nav class="nav-links">
+            <a href="student-dashboard.html" class="nav-item">
+              <i class="fa-solid fa-house"></i>
+              <span>Overview</span>
+            </a>
+
+            <a href="profile.html" class="nav-item">
+              <i class="fa-solid fa-user"></i>
+              <span>My Profile</span>
+            </a>
+
+            <a href="my-resumes.html" class="nav-item">
+              <i class="fa-solid fa-file-pdf"></i>
+              <span>My Resumes</span>
+            </a>
+
+            <a href="assessment.html" class="nav-item">
+              <i class="fa-solid fa-file-circle-check"></i>
+              <span>Resume Assessment</span>
+            </a>
+
+            <a href="assessment-history.html" class="nav-item active">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <span>Analysis History</span>
+            </a>
+
+            <a href="chatbot.html" class="nav-item">
+              <i class="fa-solid fa-robot"></i>
+              <span>AI Career Assistant</span>
+            </a>
+
+            <div class="nav-item disabled" title="Coming soon">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>Career Development</span>
+              <small>Soon</small>
+            </div>
+
+            <div class="nav-item disabled" title="Coming soon">
+              <i class="fa-solid fa-bookmark"></i>
+              <span>Saved Learning Plans</span>
+              <small>Soon</small>
+            </div>
+
+            <a href="browse-jobs.html" class="nav-item">
+              <i class="fa-solid fa-briefcase"></i>
+              <span>Browse Jobs</span>
+            </a>
+
+            <a href="my-applications.html" class="nav-item">
+              <i class="fa-solid fa-briefcase"></i>
+              <span>My Applications</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-help">
+            <div class="help-icon">
+              <i class="fa-solid fa-circle-question"></i>
+            </div>
+
+            <div>
+              <strong>Need assistance?</strong>
+              <p>Use your AI Career Assistant.</p>
+            </div>
+          </div>
+
+          <button type="button" class="logout-link" id="logoutBtn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- TOP BAR -->
+        <header class="topbar">
+          <div>
+            <h1>Assessment History</h1>
+            <p>Review your previous AI-powered resume assessments.</p>
+          </div>
+        </header>
+
+        <section class="history-page-content">
+          <!-- OVERVIEW -->
+          <div class="history-overview">
+            <div class="history-stat-card">
+              <div class="stat-icon purple">
+                <i class="fa-solid fa-file-circle-check"></i>
+              </div>
+
+              <div>
+                <span>Total Assessments</span>
+                <h2 id="totalAssessments">--</h2>
+              </div>
+            </div>
+
+            <div class="history-stat-card">
+              <div class="stat-icon green">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+
+              <div>
+                <span>Latest Match Score</span>
+                <h2 id="latestMatchScore">--</h2>
+              </div>
+            </div>
+
+            <div class="history-stat-card">
+              <div class="stat-icon blue">
+                <i class="fa-solid fa-calendar-check"></i>
+              </div>
+
+              <div>
+                <span>Latest Assessment</span>
+                <h2 id="latestAssessmentDate">--</h2>
+              </div>
+            </div>
+          </div>
+
+          <!-- STATUS MESSAGE -->
+          <div
+            id="historyStatus"
+            class="history-status"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
+
+          <!-- HISTORY LIST -->
+          <section class="history-section">
+            <div class="section-heading">
+              <div>
+                <h2>Your Previous Assessments</h2>
+                <p>Select an assessment to review its detailed AI results.</p>
+              </div>
+
+              <a href="assessment.html" class="new-assessment-button">
+                <i class="fa-solid fa-plus"></i>
+                New Assessment
+              </a>
+            </div>
+
+            <div id="historyList" class="history-list"></div>
+
+            <!-- EMPTY STATE -->
+            <div id="historyEmptyState" class="history-empty" hidden>
+              <div class="empty-icon">
+                <i class="fa-solid fa-folder-open"></i>
+              </div>
+
+              <h3>No Assessment History Yet</h3>
+
+              <p>
+                Your completed AI resume assessments will appear here. Upload a
+                resume and run your first assessment to get started.
+              </p>
+
+              <a href="assessment.html" class="new-assessment-button">
+                Start Your First Assessment
+              </a>
+            </div>
+          </section>
+
+          <!-- ASSESSMENT DETAILS -->
+          <section id="assessmentDetail" class="assessment-detail" hidden>
+            <div class="detail-heading">
+              <div>
+                <span class="detail-label">Assessment Details</span>
+                <h2 id="detailResumeName">Resume Name</h2>
+                <p id="detailAssessmentMeta"></p>
+              </div>
+
+              <button
+                type="button"
+                id="closeDetailBtn"
+                class="close-detail-button"
+              >
+                <i class="fa-solid fa-xmark"></i>
+                Close Details
+              </button>
+            </div>
+
+            <div class="detail-score-card">
+              <div>
+                <span>Overall Match Score</span>
+                <h2 id="detailMatchScore">--</h2>
+                <p id="detailSpecialization"></p>
+              </div>
+
+              <div class="detail-score-icon">
+                <i class="fa-solid fa-award"></i>
+              </div>
+            </div>
+
+            <!-- ATS COMPATIBILITY -->
+            <div class="detail-content-card ats-history-card">
+              <h3>
+                <i class="fa-solid fa-file-circle-check"></i>
+                ATS Compatibility Assessment
+              </h3>
+
+              <div class="ats-history-overview">
+                <strong id="detailAtsScore">--</strong>
+                <p id="detailAtsSummary">
+                  ATS assessment information is unavailable.
+                </p>
+              </div>
+
+              <div id="detailAtsCriteria" class="ats-history-criteria"></div>
+
+              <h4>Recommended ATS Improvements</h4>
+              <ul id="detailAtsImprovements" class="detail-list"></ul>
+
+              <p class="ats-history-disclaimer">
+                This is an estimated compatibility score, not a guarantee of
+                successful parsing by every external ATS.
+              </p>
+            </div>
+
+            <!-- SOFT SKILLS -->
+            <div class="detail-content-card">
+              <h3>
+                <i class="fa-solid fa-people-group"></i>
+                Soft Skills Analysis
+              </h3>
+
+              <div class="soft-skill-progress">
+                <div class="progress-label">
+                  <span>Soft Skills Match</span>
+                  <strong id="detailSoftMatch">--</strong>
+                </div>
+
+                <div class="progress-track">
+                  <div id="detailSoftProgress" class="progress-fill"></div>
+                </div>
+
+                <div class="progress-label">
+                  <span>Skill Gap</span>
+                  <strong id="detailSoftGap">--</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- TECHNICAL SKILLS -->
+            <div class="detail-content-card">
+              <h3>
+                <i class="fa-solid fa-gears"></i>
+                Technical Skills Analysis
+              </h3>
+
+              <div
+                id="detailTechnicalSkills"
+                class="technical-skill-list"
+              ></div>
+            </div>
+
+            <!-- MISSING SKILLS -->
+            <div class="detail-content-card">
+              <h3>
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                Missing Skills
+              </h3>
+
+              <ul id="detailMissingSkills" class="detail-list"></ul>
+            </div>
+
+            <!-- RECOMMENDATIONS -->
+            <div class="detail-content-card">
+              <h3>
+                <i class="fa-solid fa-lightbulb"></i>
+                AI Career Recommendations
+              </h3>
+
+              <ul id="detailRecommendations" class="detail-list"></ul>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="assessment-history.js"></script>
+  </body>
+</html>

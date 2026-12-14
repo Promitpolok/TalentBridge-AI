@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Recruiter Dashboard | TalentBridge AI</title>
+
+    <link rel="stylesheet" href="recruiter.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="recruiter-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon">
+            <i class="fas fa-bridge"></i>
+          </div>
+
+          <div class="brand-text">
+            <h2>TalentBridge <span>AI</span></h2>
+            <p>Recruiter Portal</p>
+          </div>
+        </div>
+
+        <div class="sidebar-profile">
+          <div class="profile-avatar">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <div class="profile-details">
+            <h3 id="sidebarRecruiterName">Recruiter</h3>
+            <p id="sidebarCompanyName">Company Account</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-navigation">
+          <p class="nav-heading">MAIN MENU</p>
+
+          <a href="#overview" class="nav-item active" data-section="overview">
+            <i class="fas fa-chart-pie"></i>
+            <span>Overview</span>
+          </a>
+
+          <a href="#jobs" class="nav-item" data-section="jobs">
+            <i class="fas fa-briefcase"></i>
+            <span>Job Management</span>
+          </a>
+
+          <a href="#applications" class="nav-item" data-section="applications">
+            <i class="fas fa-users"></i>
+            <span>Applications</span>
+          </a>
+
+          <a href="#evaluation" class="nav-item" data-section="evaluation">
+            <i class="fas fa-brain"></i>
+            <span>AI Evaluation</span>
+          </a>
+
+          <p class="nav-heading">ACCOUNT</p>
+
+          <a href="#profile" class="nav-item" data-section="profile">
+            <i class="fas fa-user-circle"></i>
+            <span>Company Profile</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a href="#" class="nav-item logout-link" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- TOP HEADER -->
+        <header class="top-header">
+          <div class="header-left">
+            <button class="menu-toggle" id="menuToggle" type="button">
+              <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="page-heading">
+              <p class="breadcrumb">
+                Recruiter Portal / <span id="breadcrumbText">Dashboard</span>
+              </p>
+              <h1 id="pageTitle">Dashboard Overview</h1>
+            </div>
+          </div>
+
+          <div class="header-right">
+            <div class="header-date">
+              <i class="far fa-calendar"></i>
+              <span id="currentDate">Recruiter Portal</span>
+            </div>
+
+            <div class="header-avatar">
+              <i class="fas fa-user-tie"></i>
+            </div>
+          </div>
+        </header>
+
+        <!-- CONTENT SECTIONS -->
+        <div class="content-container">
+          <!-- ================================= -->
+          <!-- SECTION 1: OVERVIEW -->
+          <!-- ================================= -->
+
+          <section class="dashboard-section active" id="overview">
+            <div class="welcome-banner">
+              <div>
+                <span class="welcome-label">RECRUITER WORKSPACE</span>
+                <h2>
+                  Welcome back,
+                  <span id="welcomeRecruiterName">Recruiter</span>!
+                </h2>
+                <p>
+                  Manage your job openings, review applications and discover
+                  qualified engineering talent.
+                </p>
+              </div>
+
+              <div class="welcome-icon">
+                <i class="fas fa-user-tie"></i>
+              </div>
+            </div>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon purple">
+                  <i class="fas fa-briefcase"></i>
+                </div>
+                <div>
+                  <p>Total Jobs</p>
+                  <h3 id="totalJobs">0</h3>
+                  <span>Jobs created by you</span>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon green">
+                  <i class="fas fa-folder-open"></i>
+                </div>
+                <div>
+                  <p>Active Jobs</p>
+                  <h3 id="activeJobs">0</h3>
+                  <span>Currently open positions</span>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon blue">
+                  <i class="fas fa-users"></i>
+                </div>
+                <div>
+                  <p>Total Applications</p>
+                  <h3 id="totalApplications">0</h3>
+                  <span>Applications received</span>
+                </div>
+              </div>
+
+              <div class="stat-card" id="pendingReviewCard">
+                <div class="stat-icon orange">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                  <p>Pending Review</p>
+                  <h3 id="pendingReview">0</h3>
+                  <span>Awaiting your review</span>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon pink">
+                  <i class="fas fa-star"></i>
+                </div>
+                <div>
+                  <p>Shortlisted</p>
+                  <h3 id="shortlisted">0</h3>
+                  <span>Shortlisted candidates</span>
+                </div>
+              </div>
+              <!-- Reviewing Applications -->
+              <div class="stat-card">
+                <div class="stat-icon blue">
+                  <i class="fas fa-eye"></i>
+                </div>
+                <div>
+                  <p>Reviewing</p>
+                  <h3 id="reviewingApplications">0</h3>
+                  <span>Currently under review</span>
+                </div>
+              </div>
+
+              <!-- Rejected Applications -->
+              <div class="stat-card">
+                <div class="stat-icon orange">
+                  <i class="fas fa-user-times"></i>
+                </div>
+                <div>
+                  <p>Rejected</p>
+                  <h3 id="rejectedApplications">0</h3>
+                  <span>Rejected candidates</span>
+                </div>
+              </div>
+
+              <!-- Accepted Applications -->
+              <div class="stat-card">
+                <div class="stat-icon green">
+                  <i class="fas fa-user-check"></i>
+                </div>
+                <div>
+                  <p>Accepted</p>
+                  <h3 id="acceptedApplications">0</h3>
+                  <span>Accepted candidates</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- QUICK ACTIONS -->
+            <div class="section-heading">
+              <div>
+                <h2>Quick Actions</h2>
+                <p>Access your most important recruitment activities.</p>
+              </div>
+            </div>
+
+            <div class="quick-actions-grid">
+              <button
+                class="quick-action-card"
+                type="button"
+                data-target="jobs"
+              >
+                <i class="fas fa-plus-circle"></i>
+                <h3>Post a Job</h3>
+                <p>Create a new job opening.</p>
+              </button>
+
+              <button
+                class="quick-action-card"
+                type="button"
+                data-target="applications"
+              >
+                <i class="fas fa-file-alt"></i>
+                <h3>Review Applications</h3>
+                <p>View submitted candidate applications.</p>
+              </button>
+
+              <button
+                class="quick-action-card"
+                type="button"
+                data-target="evaluation"
+              >
+                <i class="fas fa-robot"></i>
+                <h3>AI Evaluation</h3>
+                <p>Explore candidate assessment results.</p>
+              </button>
+            </div>
+
+            <!-- RECENT ACTIVITY -->
+            <div class="content-card">
+              <div class="card-heading">
+                <div>
+                  <h2>Recent Applications</h2>
+                  <p>Latest applications received for your jobs.</p>
+                </div>
+
+                <button
+                  class="text-button"
+                  type="button"
+                  data-target="applications"
+                >
+                  View All
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+              </div>
+
+              <div id="recentApplicationsContainer" class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h3>No Applications Yet</h3>
+                <p>Applications for your job openings will appear here.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================= -->
+          <!-- SECTION 2: JOB MANAGEMENT -->
+          <!-- ================================= -->
+
+          <section class="dashboard-section" id="jobs">
+            <div class="section-intro">
+              <div>
+                <h2>Create and manage your company's job openings.</h2>
+              </div>
+
+              <button class="primary-button" id="createJobBtn" type="button">
+                <i class="fas fa-plus"></i>
+                Create New Job
+              </button>
+            </div>
+
+            <div class="content-card">
+              <div class="card-heading">
+                <div>
+                  <h2>Your Job Postings</h2>
+                  <p>Manage draft, open and closed positions.</p>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Job Title</th>
+                      <th>Location</th>
+                      <th>Employment Type</th>
+                      <th>Status</th>
+                      <th>Created</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="jobsTableBody">
+                    <tr>
+                      <td colspan="6" class="table-empty">
+                        No job postings available yet.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- JOB CREATION FORM ADDED -->
+
+            <div id="jobFormContainer" class="job-form-container" hidden>
+              <div class="content-card">
+                <div class="card-heading">
+                  <div>
+                    <h2>Create Job Posting</h2>
+                    <p>Provide the position details and required skills.</p>
+                  </div>
+                </div>
+
+                <form id="createJobForm">
+                  <div class="form-group">
+                    <label for="jobTitle">Job Title *</label>
+                    <input
+                      type="text"
+                      id="jobTitle"
+                      name="title"
+                      placeholder="e.g. Junior Renewable Energy Engineer"
+                      required
+                      maxlength="150"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="jobDescription">Job Description *</label>
+                    <textarea
+                      id="jobDescription"
+                      name="description"
+                      rows="5"
+                      placeholder="Describe the responsibilities and requirements..."
+                      required
+                    ></textarea>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="jobLocation">Location *</label>
+                      <input
+                        type="text"
+                        id="jobLocation"
+                        name="location"
+                        placeholder="e.g. Dhaka, Bangladesh"
+                        required
+                      />
+                    </div>
+
+                    <div class="form-group">
+                      <label for="employmentType">Employment Type *</label>
+                      <select
+                        id="employmentType"
+                        name="employment_type"
+                        required
+                      >
+                        <option value="">Select employment type</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Internship">Internship</option>
+                        <option value="Remote">Remote</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Required Skills *</label>
+                    <p class="form-help">
+                      Select all skills required for this position.
+                    </p>
+
+                    <div class="skill-category">
+                      <h4>Renewable Energy Systems</h4>
+                      <div class="skill-options">
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="Solar PV Systems"
+                          />
+                          Solar PV Systems</label
+                        >
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="Wind Energy"
+                          />
+                          Wind Energy</label
+                        >
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="Solar Inverters"
+                          />
+                          Solar Inverters</label
+                        >
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="Energy Storage"
+                          />
+                          Energy Storage</label
+                        >
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="Renewable Energy Design"
+                          />
+                          Renewable Energy Design</label
+                        >
+                      </div>
+                    </div>
+
+                    <div class="skill-category">
+                      <h4>DC Power Systems</h4>
+                      <div class="skill-options">
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="DC Power Distribution"
+                          />
+                          DC Power Distribution</label
+                        >
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="Battery Systems"
+                          />
+                          Battery Systems</label
+                        >
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="Rectifiers"
+                          />
+                          Rectifiers</label
+                        >
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="DC-DC Converters"
+                          />
+                          DC-DC Converters</label
+                        >
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="Power Electronics"
+                          />
+                          Power Electronics</label
+                        >
+                      </div>
+                    </div>
+
+                    <div class="skill-category">
+                      <h4>Electrical & Electronics Engineering</h4>
+                      <div class="skill-options">
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="Circuit Design"
+                          />
+                          Circuit Design</label
+                        >
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="Electrical Machines"
+                          />
+                          Electrical Machines</label
+                        >
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="Protection Systems"
+                          />
+                          Protection Systems</label
+                        >
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="PLC"
+                          />
+                          PLC</label
+                        >
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="Control Systems"
+                          />
+                          Control Systems</label
+                        >
+                      </div>
+                    </div>
+
+                    <div class="skill-category">
+                      <h4>Software & IT</h4>
+                      <div class="skill-options">
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="JavaScript"
+                          />
+                          JavaScript</label
+                        >
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="Python"
+                          />
+                          Python</label
+                        >
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="SQL"
+                          />
+                          SQL</label
+                        >
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="Software Testing"
+                          />
+                          Software Testing</label
+                        >
+                        <label
+                          ><input
+                            type="checkbox"
+                            name="requiredSkill"
+                            value="Networking"
+                          />
+                          Networking</label
+                        >
+                      </div>
+                    </div>
+
+                    <div class="custom-skill-section">
+                      <label for="customSkillInput">Add Custom Skills</label>
+                      <div class="custom-skill-input">
+                        <input
+                          type="text"
+                          id="customSkillInput"
+                          placeholder="Enter another required skill"
+                        />
+                        <button type="button" id="addCustomSkillBtn">
+                          Add Skill
+                        </button>
+                      </div>
+                      <div id="customSkillsList"></div>
+                    </div>
+                  </div>
+
+                  <p id="jobFormMessage" role="status"></p>
+
+                  <div class="form-actions">
+                    <button type="button" id="cancelJobBtn">Cancel</button>
+                    <button type="submit" data-status="draft">
+                      Save as Draft
+                    </button>
+                    <button type="submit" data-status="open">
+                      Publish Job
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================= -->
+          <!-- SECTION 3: APPLICATIONS -->
+          <!-- ================================= -->
+
+          <section class="dashboard-section" id="applications">
+            <div class="section-intro">
+              <div>
+                <h2>Review applicants who applied to your job postings.</h2>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <input
+                type="search"
+                id="applicationSearch"
+                placeholder="Search candidate or job title..."
+              />
+
+              <select id="applicationStatusFilter">
+                <option value="all">All Applications</option>
+                <option value="submitted">Pending</option>
+                <option value="reviewing">Reviewing</option>
+                <option value="shortlisted">Shortlisted</option>
+                <option value="rejected">Rejected</option>
+                <option value="accepted">Accepted</option>
+              </select>
+            </div>
+
+            <div class="content-card">
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Candidate</th>
+                      <th>Applied Job</th>
+                      <th>Applied Date</th>
+                      <th>AI Match Score</th>
+                      <th>ATS Score</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="applicationsTableBody">
+                    <tr>
+                      <td colspan="7" class="table-empty">
+                        No candidate applications available yet.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================= -->
+          <!-- SECTION 4: AI EVALUATION -->
+          <!-- ================================= -->
+
+          <section class="dashboard-section" id="evaluation">
+            <div class="section-intro">
+              <div>
+                <h2>
+                  Review your AI evaluations and compare candidates against your
+                  job requirements.
+                </h2>
+              </div>
+            </div>
+
+            <div class="evaluation-info-banner">
+              <i class="fas fa-lightbulb"></i>
+              <div>
+                <h3>AI-Assisted Recruitment</h3>
+                <p>
+                  TalentBridge AI evaluates candidate qualifications, technical
+                  skills and job compatibility. Final hiring decisions remain
+                  with your recruitment team.
+                </p>
+              </div>
+            </div>
+
+            <!-- EVALUATION STATISTICS -->
+            <div class="stats-grid evaluation-stats-grid">
+              <div class="stat-card">
+                <div class="stat-card-icon">
+                  <i class="fas fa-brain"></i>
+                </div>
+                <div>
+                  <h3 id="totalEvaluatedCount">0</h3>
+                  <p>Total Evaluated</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-card-icon">
+                  <i class="fas fa-chart-line"></i>
+                </div>
+                <div>
+                  <h3 id="averageEvaluationScore">0/100</h3>
+                  <p>Average AI Score</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-card-icon">
+                  <i class="fas fa-user-check"></i>
+                </div>
+                <div>
+                  <h3 id="shortlistedCount">0</h3>
+                  <p>Shortlisted</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-card-icon">
+                  <i class="fas fa-user-clock"></i>
+                </div>
+                <div>
+                  <h3 id="consideredCount">0</h3>
+                  <p>Considered</p>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-card-icon">
+                  <i class="fas fa-user-times"></i>
+                </div>
+                <div>
+                  <h3 id="notRecommendedCount">0</h3>
+                  <p>Not Recommended</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- EVALUATION HISTORY -->
+            <div class="content-card">
+              <div class="card-heading">
+                <div>
+                  <h2>Evaluation History</h2>
+                  <p>
+                    Review previously evaluated candidates and their
+                    job-specific AI evaluation results.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  id="refreshEvaluationsBtn"
+                >
+                  <i class="fas fa-sync-alt"></i>
+                  Refresh
+                </button>
+              </div>
+
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Candidate</th>
+                      <th>Job Title</th>
+                      <th>Recruiter AI Score</th>
+                      <th>Recommendation</th>
+                      <th>Evaluation Date</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+
+                  <tbody id="evaluationHistoryTableBody">
+                    <tr>
+                      <td colspan="6" class="empty-state">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading evaluation history...</p>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================= -->
+          <!-- SECTION 5: RECRUITER PROFILE -->
+          <!-- ================================= -->
+
+          <section class="dashboard-section" id="profile">
+            <div class="section-intro">
+              <div>
+                <h2>View your account and company information.</h2>
+              </div>
+            </div>
+
+            <div class="content-card profile-card">
+              <div class="profile-header">
+                <div class="large-profile-avatar">
+                  <i class="fas fa-building"></i>
+                </div>
+
+                <div>
+                  <h2 id="profileCompanyName">Company Name</h2>
+                  <p>Recruiter Account</p>
+                </div>
+              </div>
+
+              <div class="profile-information">
+                <div class="profile-info-row">
+                  <span>Recruiter Name</span>
+                  <strong id="profileRecruiterName">Loading...</strong>
+                </div>
+
+                <div class="profile-info-row">
+                  <span>Email Address</span>
+                  <strong id="profileEmail">Loading...</strong>
+                </div>
+
+                <div class="profile-info-row">
+                  <span>Company Name</span>
+                  <strong id="profileCompany">Loading...</strong>
+                </div>
+
+                <div class="profile-info-row">
+                  <span>Company Website</span>
+                  <strong id="profileWebsite">Not provided</strong>
+                </div>
+
+                <div class="profile-info-row">
+                  <span>Account Role</span>
+                  <strong>Recruiter</strong>
+                </div>
+
+                <div class="profile-info-row">
+                  <span>Approval Status</span>
+                  <strong id="profileApprovalStatus">Loading...</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- JavaScript will be connected after the HTML and CSS are ready. -->
+    <script src="recruiter.js"></script>
+  </body>
+</html>

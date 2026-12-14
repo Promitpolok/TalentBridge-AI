@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Track your job applications with TalentBridge AI."
+    />
+
+    <title>My Applications | TalentBridge AI</title>
+
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="my-applications.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i class="fas fa-bridge"></i>
+        </div>
+
+        <div class="brand-text">
+          <h2>TalentBridge <span>AI</span></h2>
+          <p>Student Portal</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="nav-links">
+          <a href="student-dashboard.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Overview</span>
+          </a>
+
+          <a href="profile.html" class="nav-item">
+            <i class="fa-solid fa-user"></i>
+            <span>My Profile</span>
+          </a>
+
+          <a href="my-resumes.html" class="nav-item">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>My Resumes</span>
+          </a>
+
+          <a href="assessment.html" class="nav-item">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <span>Resume Assessment</span>
+          </a>
+
+          <a href="assessment-history.html" class="nav-item">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Analysis History</span>
+          </a>
+
+          <a href="chatbot.html" class="nav-item">
+            <i class="fa-solid fa-robot"></i>
+            <span>AI Career Assistant</span>
+          </a>
+
+          <div class="nav-item disabled" title="Coming soon">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Career Development</span>
+            <small>Soon</small>
+          </div>
+
+          <div class="nav-item disabled" title="Coming soon">
+            <i class="fa-solid fa-bookmark"></i>
+            <span>Saved Learning Plans</span>
+            <small>Soon</small>
+          </div>
+
+          <a href="browse-jobs.html" class="nav-item">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Browse Jobs</span>
+          </a>
+
+          <a href="my-applications.html" class="nav-item active">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>My Applications</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-help">
+          <div class="help-icon">
+            <i class="fa-solid fa-circle-question"></i>
+          </div>
+
+          <div>
+            <strong>Need assistance?</strong>
+            <p>Use your AI Career Assistant.</p>
+          </div>
+        </div>
+
+        <a href="login.html" class="logout-link">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-bar">
+        <div class="page-heading">
+          <p class="breadcrumb">Student Portal / My Applications</p>
+          <h1>My Applications</h1>
+        </div>
+
+        <div class="top-actions">
+          <a
+            href="chatbot.html"
+            class="top-action-button"
+            title="AI Career Assistant"
+          >
+            <i class="fa-solid fa-robot"></i>
+          </a>
+
+          <a href="profile.html" class="user-profile">
+            <div class="user-avatar">
+              <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="user-details">
+              <strong>Student</strong>
+              <span>Student Account</span>
+            </div>
+
+            <i class="fa-solid fa-chevron-down"></i>
+          </a>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+        <!-- Welcome Section -->
+        <section class="applications-welcome">
+          <div>
+            <span class="applications-eyebrow">
+              <i class="fa-solid fa-paper-plane"></i>
+              APPLICATION TRACKER
+            </span>
+
+            <h2>Track Your Career Opportunities</h2>
+
+            <p>
+              Keep track of the jobs you've applied for and follow your
+              application progress as recruiters review your profile.
+            </p>
+          </div>
+        </section>
+
+        <!-- Application Statistics -->
+        <section class="application-statistics">
+          <div class="application-stat-card">
+            <div class="application-stat-icon total-icon">
+              <i class="fa-solid fa-file-lines"></i>
+            </div>
+
+            <div>
+              <p>Total Applications</p>
+              <h3 id="totalApplicationsCount">0</h3>
+            </div>
+          </div>
+
+          <div class="application-stat-card">
+            <div class="application-stat-icon pending-icon">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <div>
+              <p>Pending</p>
+              <h3 id="pendingApplicationsCount">0</h3>
+            </div>
+          </div>
+
+          <div class="application-stat-card">
+            <div class="application-stat-icon reviewing-icon">
+              <i class="fa-solid fa-eye"></i>
+            </div>
+
+            <div>
+              <p>Reviewing</p>
+              <h3 id="reviewingApplicationsCount">0</h3>
+            </div>
+          </div>
+
+          <div class="application-stat-card">
+            <div class="application-stat-icon shortlisted-icon">
+              <i class="fa-solid fa-star"></i>
+            </div>
+
+            <div>
+              <p>Shortlisted</p>
+              <h3 id="shortlistedApplicationsCount">0</h3>
+            </div>
+          </div>
+
+          <div class="application-stat-card">
+            <div class="application-stat-icon rejected-icon">
+              <i class="fa-solid fa-circle-xmark"></i>
+            </div>
+
+            <div>
+              <p>Rejected</p>
+              <h3 id="rejectedApplicationsCount">0</h3>
+            </div>
+          </div>
+
+          <div class="application-stat-card">
+            <div class="application-stat-icon accepted-icon">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div>
+              <p>Accepted</p>
+              <h3 id="acceptedApplicationsCount">0</h3>
+            </div>
+          </div>
+        </section>
+
+        <!-- Application History -->
+        <section class="applications-history-section">
+          <div class="applications-section-heading">
+            <div>
+              <h2>Application History</h2>
+              <p id="applicationsResultCount">Loading your applications...</p>
+            </div>
+
+            <button
+              type="button"
+              id="refreshApplicationsBtn"
+              title="Refresh applications"
+            >
+              <i class="fa-solid fa-rotate"></i>
+              Refresh
+            </button>
+          </div>
+
+          <!-- Search and Filter -->
+          <div class="applications-filter-row">
+            <div class="applications-search">
+              <i class="fa-solid fa-magnifying-glass"></i>
+
+              <input
+                type="text"
+                id="applicationSearchInput"
+                placeholder="Search job title or company..."
+              />
+            </div>
+
+            <select id="applicationStatusFilter">
+              <option value="all">All Statuses</option>
+              <option value="submitted">Pending</option>
+              <option value="reviewing">Reviewing</option>
+              <option value="shortlisted">Shortlisted</option>
+              <option value="rejected">Rejected</option>
+              <option value="accepted">Accepted</option>
+            </select>
+          </div>
+
+          <div
+            id="applicationsMessage"
+            class="applications-message"
+            hidden
+          ></div>
+
+          <div id="applicationsList" class="applications-list">
+            <div class="applications-loading">
+              <i class="fa-solid fa-spinner fa-spin"></i>
+              Loading your applications...
+            </div>
+          </div>
+        </section>
+
+        <!-- Browse More Jobs -->
+        <section class="applications-browse-more">
+          <div>
+            <h3>Looking for more opportunities?</h3>
+            <p>
+              Explore available engineering jobs and find your next career
+              opportunity.
+            </p>
+          </div>
+
+          <a href="browse-jobs.html">
+            <i class="fa-solid fa-briefcase"></i>
+            Browse Jobs
+          </a>
+        </section>
+      </div>
+    </main>
+
+    <script src="my-applications.js"></script>
+  </body>
+</html>

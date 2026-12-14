@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="TalentBridge AI administrator dashboard for managing users and recruiter approvals."
+    />
+
+    <title>Admin Dashboard | TalentBridge AI</title>
+
+    <link rel="stylesheet" href="admin.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i class="fas fa-bridge"></i>
+        </div>
+
+        <div class="brand-text">
+          <h2>TalentBridge <span>AI</span></h2>
+          <p>Admin Portal</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-label">ADMINISTRATION</p>
+
+        <nav class="nav-links">
+          <a href="#overview" class="nav-item active" data-section="overview">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="#approvals" class="nav-item" data-section="approvals">
+            <i class="fa-solid fa-user-check"></i>
+            <span>Recruiter Approvals</span>
+          </a>
+
+          <a href="#users" class="nav-item" data-section="users">
+            <i class="fa-solid fa-users"></i>
+            <span>User Management</span>
+          </a>
+
+          <a href="#recruiters" class="nav-item" data-section="recruiters">
+            <i class="fa-solid fa-building"></i>
+            <span>Recruiter Management</span>
+          </a>
+
+          <a href="#profile" class="nav-item" data-section="profile">
+            <i class="fa-solid fa-user-gear"></i>
+            <span>Admin Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-help">
+          <div class="help-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+
+          <div>
+            <h4>Admin Access</h4>
+            <p>Manage your platform securely.</p>
+          </div>
+        </div>
+
+        <button type="button" class="logout-button" id="logoutBtn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Navigation -->
+      <header class="top-bar">
+        <div class="page-heading">
+          <p class="breadcrumb">
+            Admin Portal / <span id="breadcrumbText">Dashboard</span>
+          </p>
+          <h1 id="pageTitle">Dashboard Overview</h1>
+        </div>
+
+        <div class="top-actions">
+          <div class="admin-user">
+            <div class="admin-avatar">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+
+            <div class="admin-user-info">
+              <strong id="adminName">Administrator</strong>
+              <span>System Admin</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Content -->
+      <div class="dashboard-content">
+        <!-- ================================= -->
+        <!-- SECTION 1: DASHBOARD OVERVIEW -->
+        <!-- ================================= -->
+
+        <section class="admin-section active" id="overview">
+          <div class="welcome-banner">
+            <div>
+              <p class="welcome-label">ADMIN CONTROL PANEL</p>
+              <h2>
+                Welcome back, <span id="welcomeAdminName">Administrator</span>!
+              </h2>
+              <p>
+                Manage users, monitor recruiter applications, and oversee the
+                TalentBridge AI platform.
+              </p>
+            </div>
+
+            <div class="welcome-icon">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+          </div>
+
+          <!-- Statistics -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon purple">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <div>
+                <p>Total Students</p>
+                <h3 id="totalStudents">—</h3>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon blue">
+                <i class="fa-solid fa-building"></i>
+              </div>
+              <div>
+                <p>Total Recruiters</p>
+                <h3 id="totalRecruiters">—</h3>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon orange">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+              <div>
+                <p>Pending Approvals</p>
+                <h3 id="pendingApprovals">—</h3>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon green">
+                <i class="fa-solid fa-user-check"></i>
+              </div>
+              <div>
+                <p>Approved Recruiters</p>
+                <h3 id="approvedRecruiters">—</h3>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Recruiter Applications -->
+          <div class="content-card">
+            <div class="card-heading">
+              <div>
+                <h3>Recent Recruiter Applications</h3>
+                <p>Recruiters waiting for administrator approval.</p>
+              </div>
+
+              <button
+                type="button"
+                class="secondary-button"
+                data-section="approvals"
+              >
+                View All <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Recruiter</th>
+                    <th>Company</th>
+                    <th>Registration Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+
+                <tbody id="recentRecruitersTable">
+                  <tr>
+                    <td colspan="4" class="empty-state">
+                      Loading recruiter applications...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================= -->
+        <!-- SECTION 2: RECRUITER APPROVALS -->
+        <!-- ================================= -->
+
+        <section class="admin-section" id="approvals">
+          <div class="section-intro">
+            <h2>Review recruiter applications and approve or reject access to the
+              recruiter portal.</h2>
+          </div>
+
+          <div class="content-card">
+            <div class="card-heading">
+              <div>
+                <h3>Pending Applications</h3>
+                <p id="pendingCountText">Loading applications...</p>
+              </div>
+
+              <button
+                type="button"
+                class="secondary-button"
+                id="refreshRecruitersBtn"
+              >
+                <i class="fa-solid fa-rotate"></i> Refresh
+              </button>
+            </div>
+
+            <div id="approvalMessage" class="admin-message"></div>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Recruiter Name</th>
+                    <th>Email</th>
+                    <th>Company</th>
+                    <th>Website</th>
+                    <th>Registered</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="pendingRecruitersTable">
+                  <tr>
+                    <td colspan="6" class="empty-state">
+                      Loading pending recruiters...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================= -->
+        <!-- SECTION 3: USER MANAGEMENT -->
+        <!-- ================================= -->
+
+        <section class="admin-section" id="users">
+          <div class="section-intro">
+            <h2>View and manage registered platform users.</h2>
+          </div>
+
+          <div class="content-card">
+            <div class="card-heading">
+              <div>
+                <h3>Registered Users</h3>
+                <p>View all student and recruiter accounts.</p>
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-outline"
+                id="refreshUsersBtn"
+              >
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+              </button>
+            </div>
+
+            <div class="table-toolbar">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                  type="text"
+                  id="userSearchInput"
+                  placeholder="Search by name or email..."
+                />
+              </div>
+
+              <select id="userRoleFilter" class="form-control">
+                <option value="all">All Users</option>
+                <option value="student">Students</option>
+                <option value="recruiter">Recruiters</option>
+                <option value="admin">Admins</option>
+              </select>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Company</th>
+                    <th>Status</th>
+                    <th>Registered</th>
+                  </tr>
+                </thead>
+
+                <tbody id="usersTable">
+                  <tr>
+                    <td colspan="6" class="empty-state">
+                      Loading registered users...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p id="usersMessage" class="form-message"></p>
+          </div>
+        </section>
+
+        <!-- ================================= -->
+        <!-- SECTION 4: RECRUITER MANAGEMENT -->
+        <!-- ================================= -->
+
+        <section class="admin-section" id="recruiters">
+          <div class="section-intro">
+            <h2>Monitor recruiter accounts and their approval status.</h2>
+          </div>
+
+          <div class="content-card">
+            <div class="card-heading">
+              <div>
+                <h3>Recruiter Accounts</h3>
+                <p>View and monitor all registered recruiter accounts.</p>
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-outline"
+                id="refreshRecruitersListBtn"
+              >
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+              </button>
+            </div>
+
+            <div class="table-toolbar">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input
+                  type="text"
+                  id="recruiterSearchInput"
+                  placeholder="Search by name, email, or company..."
+                />
+              </div>
+
+              <select id="recruiterStatusFilter" class="form-control">
+                <option value="all">All Recruiters</option>
+                <option value="approved">Approved</option>
+                <option value="pending">Pending</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Recruiter</th>
+                    <th>Email</th>
+                    <th>Company</th>
+                    <th>Approval Status</th>
+                    <th>Registered</th>
+                  </tr>
+                </thead>
+
+                <tbody id="allRecruitersTable">
+                  <tr>
+                    <td colspan="5" class="empty-state">
+                      Loading recruiter accounts...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p id="recruitersMessage" class="form-message"></p>
+          </div>
+        </section>
+
+        <!-- ================================= -->
+        <!-- SECTION 5: ADMIN PROFILE -->
+        <!-- ================================= -->
+
+        <section class="admin-section" id="profile">
+          <div class="section-intro">
+            <h2>View your administrator account information.</h2>
+          </div>
+
+          <div class="content-card">
+            <div class="profile-information">
+              <div class="profile-avatar">
+                <i class="fa-solid fa-user-shield"></i>
+              </div>
+
+              <div class="profile-details">
+                <h3 id="profileAdminName">Administrator</h3>
+                <p id="profileAdminEmail">Loading email...</p>
+                <span class="admin-role-badge">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  Administrator
+                </span>
+              </div>
+            </div>
+
+            <div class="profile-divider"></div>
+
+            <div class="profile-account-details">
+              <h3>Account Information</h3>
+
+              <div class="profile-detail-row">
+                <div class="profile-detail-label">
+                  <i class="fa-solid fa-user"></i>
+                  <span>Full Name</span>
+                </div>
+                <strong id="profileFullName">Administrator</strong>
+              </div>
+
+              <div class="profile-detail-row">
+                <div class="profile-detail-label">
+                  <i class="fa-solid fa-envelope"></i>
+                  <span>Email Address</span>
+                </div>
+                <strong id="profileEmailAddress">—</strong>
+              </div>
+
+              <div class="profile-detail-row">
+                <div class="profile-detail-label">
+                  <i class="fa-solid fa-user-shield"></i>
+                  <span>Account Role</span>
+                </div>
+                <strong>Administrator</strong>
+              </div>
+
+              <div class="profile-detail-row">
+                <div class="profile-detail-label">
+                  <i class="fa-solid fa-circle-check"></i>
+                  <span>Account Status</span>
+                </div>
+                <strong class="profile-active-status"> Active </strong>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Footer -->
+      <footer class="admin-footer">
+        <p>&copy; 2026 TalentBridge AI. All rights reserved.</p>
+        <span>Administrator Portal</span>
+      </footer>
+    </main>
+
+    <!-- Admin JavaScript -->
+    <script src="admin.js"></script>
+  </body>
+</html>

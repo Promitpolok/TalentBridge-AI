@@ -1,106 +1,286 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Assessment - AI Chatbot</title>
-    <link rel="stylesheet" href="style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Get personalized career guidance with the TalentBridge AI Career Assistant."
+    />
+
+    <title>AI Career Assistant | TalentBridge AI</title>
+
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="chatbot.css" />
+
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
   </head>
+
   <body>
-    <div class="sidebar">
-      <div>
-        <div class="logo-container">
-          <i class="fa-solid fa-clipboard-list"></i>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i class="fas fa-bridge"></i>
         </div>
-        <ul class="nav-links">
-          <li>
-            <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
-          </li>
-          <li class="active-page">
-            <a href="assessment.html" class="active"
-              ><i class="fa-solid fa-file-contract"></i> Assessment</a
-            >
-          </li>
-          <li>
-            <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
-          </li>
-          <li>
-            <a href="about.html"
-              ><i class="fa-solid fa-circle-info"></i> About</a
-            >
-          </li>
-          <li>
-            <a href="settings.html"
-              ><i class="fa-solid fa-gear"></i> Settings</a
-            >
-          </li>
-        </ul>
-      </div>
-      <a href="#" class="logout-link"
-        ><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a
-      >
-    </div>
 
-    <div class="main-content">
-      <div class="top-bar">
-        <div class="search-bar">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" placeholder="Search for skills..." />
+        <div class="brand-text">
+          <h2>TalentBridge <span>AI</span></h2>
+          <p>Student Portal</p>
         </div>
-        <div class="user-icon user-name-display">User</div>
       </div>
 
-      <div class="tabs-container">
-        <button class="tab-btn" onclick="location.href='assessment.html'">
-          1. Demand Report
-        </button>
-        <button class="tab-btn active" onclick="location.href='chatbot.html'">
-          2. AI Chatbot
-        </button>
-        <button class="tab-btn" onclick="location.href='saved_plans.html'">
-          3. Saved Plans
-        </button>
+      <div class="sidebar-section">
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="nav-links">
+          <a href="student-dashboard.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Overview</span>
+          </a>
+
+          <a href="profile.html" class="nav-item">
+            <i class="fa-solid fa-user"></i>
+            <span>My Profile</span>
+          </a>
+
+          <a href="my-resumes.html" class="nav-item">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>My Resumes</span>
+          </a>
+
+          <a href="assessment.html" class="nav-item">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <span>Resume Assessment</span>
+          </a>
+
+          <a href="assessment-history.html" class="nav-item">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Analysis History</span>
+          </a>
+
+          <a href="chatbot.html" class="nav-item active">
+            <i class="fa-solid fa-robot"></i>
+            <span>AI Career Assistant</span>
+          </a>
+
+          <div class="nav-item disabled" title="Coming soon">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Career Development</span>
+            <small>Soon</small>
+          </div>
+
+          <div class="nav-item disabled" title="Coming soon">
+            <i class="fa-solid fa-bookmark"></i>
+            <span>Saved Learning Plans</span>
+            <small>Soon</small>
+          </div>
+
+          <a href="browse-jobs.html" class="nav-item">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Browse Jobs</span>
+          </a>
+
+          <a href="my-applications.html" class="nav-item">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>My Applications</span>
+          </a>
+        </nav>
       </div>
 
-      <h3>Chat with AI Bot</h3>
-      <div class="chat-window">
-        <div class="chat-messages" id="chatHistory">
-          <div class="msg ai">
-            <i class="fa-solid fa-robot"></i> Hello! I'm your Career AI. Upload
-            your resume in the Demand Report tab, or ask me any career questions
-            here!
+      <div class="sidebar-bottom">
+        <div class="sidebar-help">
+          <div class="help-icon">
+            <i class="fa-solid fa-circle-question"></i>
+          </div>
+
+          <div>
+            <strong>Need assistance?</strong>
+            <p>Your AI career mentor is here.</p>
           </div>
         </div>
 
-        <div class="chat-input-area">
-          <input
-            type="text"
-            id="chatInput"
-            placeholder="Ask AI..."
-            onkeypress="handleChatKey(event)"
-          />
-          <button
-            class="btn-primary"
-            onclick="sendChatMessage()"
-            style="
-              width: auto;
-              border-radius: 50%;
-              width: 40px;
-              height: 40px;
-              padding: 0;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-            "
-          >
-            <i class="fa-solid fa-paper-plane"></i>
-          </button>
-        </div>
+        <a href="login.html" class="logout-link">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
       </div>
-    </div>
-    <script src="script.js"></script>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Navigation -->
+      <header class="top-bar">
+        <div class="page-heading">
+          <p class="breadcrumb">Student Portal / AI Career Assistant</p>
+
+          <h1>AI Career Assistant</h1>
+        </div>
+
+        <div class="top-actions">
+          <a
+            href="chatbot.html"
+            class="top-action-button"
+            title="AI Career Assistant"
+          >
+            <i class="fa-solid fa-robot"></i>
+          </a>
+
+          <a href="profile.html" class="user-profile">
+            <div class="user-avatar">
+              <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="user-details">
+              <strong>Student</strong>
+              <span>Student Account</span>
+            </div>
+
+            <i class="fa-solid fa-chevron-down"></i>
+          </a>
+        </div>
+      </header>
+
+      <!-- Chatbot Content -->
+      <div class="dashboard-content">
+        <section class="chatbot-welcome-section">
+          <div>
+            <span class="chatbot-eyebrow">
+              <i class="fa-solid fa-sparkles"></i>
+              PERSONALIZED CAREER GUIDANCE
+            </span>
+
+            <h2>Your Personal AI Career Mentor</h2>
+
+            <p>
+              Ask questions, explore engineering career opportunities, improve
+              your professional skills, and get personalized guidance to move
+              closer to your career goals.
+            </p>
+          </div>
+        </section>
+
+        <!-- Chat Interface -->
+        <section class="chatbot-container">
+          <!-- Chat Header -->
+          <div class="chatbot-header">
+            <div class="chatbot-profile">
+              <div class="chatbot-avatar">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+
+              <div>
+                <h3>TalentBridge AI</h3>
+
+                <p>
+                  <span class="online-indicator"></span>
+                  Your Career Mentor
+                </p>
+              </div>
+            </div>
+
+            <button type="button" class="clear-chat-btn" id="clearChatBtn">
+              <i class="fa-solid fa-trash-can"></i>
+              <span>Clear Chat</span>
+            </button>
+          </div>
+
+          <!-- Chat Messages -->
+          <div
+            class="chat-messages"
+            id="chatHistory"
+            aria-live="polite"
+            aria-label="Chat conversation"
+          >
+            <div class="chat-welcome-message">
+              <div class="welcome-bot-icon">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+
+              <h3>Hello! Welcome to TalentBridge AI.</h3>
+
+              <p>
+                I'm your personal career mentor. Ask me anything about your
+                career development, technical skills, CV, job opportunities, or
+                interview preparation.
+              </p>
+            </div>
+          </div>
+
+          <!-- Suggested Questions -->
+          <div class="suggested-questions" id="suggestedQuestions">
+            <p>TRY ASKING</p>
+
+            <div class="suggestion-list">
+              <button
+                type="button"
+                class="suggestion-btn"
+                data-question="How can I improve my CV to get more engineering job opportunities?"
+              >
+                <i class="fa-solid fa-file-lines"></i>
+                How can I improve my CV?
+              </button>
+
+              <button
+                type="button"
+                class="suggestion-btn"
+                data-question="What technical skills should I learn for a career in Renewable Energy Systems?"
+              >
+                <i class="fa-solid fa-solar-panel"></i>
+                Renewable energy skills
+              </button>
+
+              <button
+                type="button"
+                class="suggestion-btn"
+                data-question="What skills are required to become a DC Power Systems Engineer?"
+              >
+                <i class="fa-solid fa-bolt"></i>
+                DC Power Systems career
+              </button>
+
+              <button
+                type="button"
+                class="suggestion-btn"
+                data-question="How can I prepare for a technical job interview?"
+              >
+                <i class="fa-solid fa-comments"></i>
+                Interview preparation
+              </button>
+            </div>
+          </div>
+
+          <!-- Chat Input -->
+          <div class="chat-input-section">
+            <form class="chat-input-form" id="chatForm">
+              <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask your career question..."
+                autocomplete="off"
+                maxlength="2000"
+                aria-label="Type your career question"
+              />
+
+              <button type="submit" id="sendChatBtn" aria-label="Send message">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+
+            <p class="chat-disclaimer">
+              <i class="fa-solid fa-circle-info"></i>
+              AI-generated guidance may not always be accurate. Review important
+              career decisions carefully.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="chatbot.js"></script>
   </body>
 </html>

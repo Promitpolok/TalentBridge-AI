@@ -1,76 +1,713 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Career Path AI - Home</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<body>
-    
-    <div class="sidebar">
-        <div>
-            <div class="logo-container">
-                <i class="fa-solid fa-house"></i>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TalentBridge AI connects engineering talent with career opportunities through AI-powered recruitment, resume analysis, skill development, and job matching."
+    />
+    <title>TalentBridge AI | Bridging Talent with Opportunity</title>
+
+    <link rel="stylesheet" href="landing.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <header class="landing-header">
+      <nav class="navbar container">
+        <a href="index.html" class="brand">
+          <div class="brand-icon">
+            <i class="fas fa-bridge"></i>
+          </div>
+          <span>TalentBridge <span class="brand-ai">AI</span></span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle navigation"
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#features">Features</a>
+          <a href="#students">For Students</a>
+          <a href="#recruiters">For Recruiters</a>
+          <a href="#specialization">Specialization</a>
+        </div>
+
+        <div class="nav-actions">
+          <a href="login.html" class="btn btn-login">Login</a>
+          <a href="#join" class="btn btn-primary btn-nav">Get Started</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <main>
+      <section class="hero-section" id="home">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="eyebrow">
+              <i class="fas fa-sparkles"></i>
+              AI-Powered Career & Recruitment Platform
+            </span>
+
+            <h1>
+              Bridging Talent
+              <span>with Opportunity</span>
+            </h1>
+
+            <p class="hero-description">
+              AI-powered career development and recruitment that connects
+              skills, people, and opportunities. Discover your potential,
+              develop your skills, and find the right career path.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#join" class="btn btn-primary btn-large">
+                Get Started <i class="fas fa-arrow-right"></i>
+              </a>
+
+              <a href="#features" class="btn btn-outline btn-large">
+                Explore Platform
+              </a>
             </div>
-            <ul class="nav-links">
-                <li class="active-page"><a href="index.html" class="active"><i class="fa-solid fa-house"></i> Home</a></li>
-                <li><a href="assessment.html"><i class="fa-solid fa-file-contract"></i> Assessment</a></li>
-                <li><a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a></li>
-                <li><a href="about.html"><i class="fa-solid fa-circle-info"></i> About</a></li>
-                <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+
+            <div class="hero-trust">
+              <div class="trust-item">
+                <i class="fas fa-user-graduate"></i>
+                <span>Career Development</span>
+              </div>
+
+              <div class="trust-item">
+                <i class="fas fa-briefcase"></i>
+                <span>Smart Recruitment</span>
+              </div>
+
+              <div class="trust-item">
+                <i class="fas fa-brain"></i>
+                <span>AI-Powered Insights</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Visual -->
+          <div class="hero-visual">
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+
+            <div class="hero-main-card">
+              <div class="hero-card-top">
+                <div>
+                  <span class="small-label">Career Intelligence</span>
+                  <h3>Your Career Potential</h3>
+                </div>
+
+                <div class="card-icon-purple">
+                  <i class="fas fa-chart-line"></i>
+                </div>
+              </div>
+
+              <div class="career-score">
+                <div class="score-circle">
+                  <div class="score-inner">
+                    <strong>AI</strong>
+                    <span>Analysis</span>
+                  </div>
+                </div>
+
+                <div class="score-details">
+                  <h4>Career Insights</h4>
+                  <p>Discover your skills and opportunities</p>
+                </div>
+              </div>
+
+              <div class="skill-progress">
+                <div class="skill-row">
+                  <span>Technical Skills</span>
+                  <div class="skill-bar">
+                    <div class="skill-fill skill-fill-one"></div>
+                  </div>
+                </div>
+
+                <div class="skill-row">
+                  <span>Career Readiness</span>
+                  <div class="skill-bar">
+                    <div class="skill-fill skill-fill-two"></div>
+                  </div>
+                </div>
+
+                <div class="skill-row">
+                  <span>Growth Potential</span>
+                  <div class="skill-bar">
+                    <div class="skill-fill skill-fill-three"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-card-bottom">
+                <i class="fas fa-wand-magic-sparkles"></i>
+                Personalized AI-powered career insights
+              </div>
+            </div>
+
+            <div class="floating-card floating-top">
+              <div class="floating-icon green">
+                <i class="fas fa-lightbulb"></i>
+              </div>
+              <div>
+                <strong>Skill Development</strong>
+                <span>Grow your potential</span>
+              </div>
+            </div>
+
+            <div class="floating-card floating-bottom">
+              <div class="floating-icon purple">
+                <i class="fas fa-bullseye"></i>
+              </div>
+              <div>
+                <strong>Smart Matching</strong>
+                <span>Find your opportunity</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FEATURES ================= -->
+      <section class="features-section section-padding" id="features">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-tag">Platform Features</span>
+            <h2>Smarter Careers. <span>Better Hiring.</span></h2>
+            <p>
+              Powerful AI tools designed to help job seekers grow and recruiters
+              discover the right talent.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon icon-blue">
+                <i class="fas fa-file-alt"></i>
+              </div>
+              <h3>AI Resume Analysis</h3>
+              <p>
+                Analyze resumes, identify strengths, discover skill gaps, and
+                improve your professional profile with AI insights.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon icon-purple">
+                <i class="fas fa-bullseye"></i>
+              </div>
+              <h3>Smart Job Matching</h3>
+              <p>
+                Connect your skills and qualifications with relevant job
+                opportunities through intelligent matching.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon icon-green">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+              <h3>Career Development</h3>
+              <p>
+                Build personalized learning roadmaps, improve your skills, and
+                take meaningful steps toward your career goals.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon icon-orange">
+                <i class="fas fa-users"></i>
+              </div>
+              <h3>AI Recruitment</h3>
+              <p>
+                Help recruiters evaluate applicant skills, understand candidate
+                strengths, and organize recruitment efficiently.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= STUDENTS ================= -->
+      <section
+        class="audience-section students-section section-padding"
+        id="students"
+      >
+        <div class="container audience-grid">
+          <div class="audience-content">
+            <span class="section-tag">For Students & Job Seekers</span>
+
+            <h2>Build Your Future with <span>Confidence</span></h2>
+
+            <p>
+              Take control of your career journey with intelligent insights that
+              help you understand where you stand, what you need to learn, and
+              where you can go next.
+            </p>
+
+            <ul class="check-list">
+              <li>
+                <i class="fas fa-check-circle"></i>
+                AI-powered resume evaluation
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                Personalized career recommendations
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                Job-specific skill matching
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                Skill gap identification
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                Personalized learning roadmaps
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                Job applications and progress tracking
+              </li>
             </ul>
-        </div>
-        <a href="#" class="logout-link"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a>
-    </div>
 
-    <div class="main-content">
-        <div class="top-bar">
-            <div class="search-bar">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" placeholder="Search for skills...">
-            </div>
-            <div class="user-icon" id="topBarUser">User</div>
-        </div>
+            <a href="register-student.html" class="btn btn-primary">
+              Start Your Career Journey
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
 
-        <div class="home-grid">
-            <div class="left-col">
-                <div class="welcome-section">
-                    <div class="stat-card">
-                        <h3>Welcome, <span id="studentName">Student</span>!</h3>
-                        <p>to bridge to skills gap?</p>
-                    </div>
-                    <div class="stat-card">
-                        <h4>My Skill Level</h4>
-                        <div id="skillGauge" style="width: 80px; height: 40px; border-top-left-radius: 90px; border-top-right-radius: 90px; border: 10px solid #4CC9F0; border-bottom: 0; margin: 10px 0;"></div>
-                        <small id="skillText">Beginner</small>
-                    </div>
-                    <div class="stat-card demand">
-                        <h4>Demand Match</h4>
-                        <h1 id="demandMatchValue">0%</h1>
-                        <small>vs. target career</small>
-                    </div>
+          <div class="audience-visual student-visual">
+            <div class="student-card">
+              <div class="student-card-header">
+                <div class="student-avatar">
+                  <i class="fas fa-user-graduate"></i>
                 </div>
-
-                <button class="btn-primary" style="margin-bottom: 20px;" onclick="window.location.href='assessment.html'">Start Career Assessment</button>
-
-                <h3>Latest Recommendations</h3>
-                <div class="rec-list mt-20" id="recommendationList">
-                    <div class="rec-item"><i class="fa-regular fa-lightbulb"></i> Upload resume to see recommendations</div>
+                <div>
+                  <h3>Career Growth</h3>
+                  <span>Your personalized journey</span>
                 </div>
-            </div>
+              </div>
 
-            <div class="right-col">
-                <div class="card">
-                    <h3>Career Progress Chart</h3>
-                    <canvas id="careerProgressChart"></canvas>
+              <div class="roadmap-item roadmap-complete">
+                <div class="roadmap-icon">
+                  <i class="fas fa-check"></i>
                 </div>
+                <div>
+                  <strong>Profile & Skills</strong>
+                  <span>Understand your strengths</span>
+                </div>
+              </div>
+
+              <div class="roadmap-item roadmap-active">
+                <div class="roadmap-icon">
+                  <i class="fas fa-brain"></i>
+                </div>
+                <div>
+                  <strong>AI Career Analysis</strong>
+                  <span>Discover your opportunities</span>
+                </div>
+              </div>
+
+              <div class="roadmap-item">
+                <div class="roadmap-icon">
+                  <i class="fas fa-book-open"></i>
+                </div>
+                <div>
+                  <strong>Learning Roadmap</strong>
+                  <span>Develop in-demand skills</span>
+                </div>
+              </div>
+
+              <div class="roadmap-item">
+                <div class="roadmap-icon">
+                  <i class="fas fa-briefcase"></i>
+                </div>
+                <div>
+                  <strong>Career Opportunities</strong>
+                  <span>Find your next opportunity</span>
+                </div>
+              </div>
             </div>
+          </div>
         </div>
-    </div>
+      </section>
 
-    <script src="script.js"></script>
-</body>
+      <!-- ================= RECRUITERS ================= -->
+      <section
+        class="audience-section recruiters-section section-padding"
+        id="recruiters"
+      >
+        <div class="container audience-grid recruiter-grid">
+          <div class="audience-visual recruiter-visual">
+            <div class="recruiter-card">
+              <div class="recruiter-card-header">
+                <div>
+                  <span class="small-label">Recruitment Intelligence</span>
+                  <h3>Candidate Evaluation</h3>
+                </div>
+                <div class="card-icon-purple">
+                  <i class="fas fa-users"></i>
+                </div>
+              </div>
+
+              <div class="candidate-row">
+                <div class="candidate-avatar avatar-one">A</div>
+                <div class="candidate-info">
+                  <strong>Candidate Profile</strong>
+                  <span>Technical Skills</span>
+                </div>
+                <div class="candidate-status">
+                  <i class="fas fa-check-circle"></i>
+                </div>
+              </div>
+
+              <div class="candidate-row">
+                <div class="candidate-avatar avatar-two">B</div>
+                <div class="candidate-info">
+                  <strong>Candidate Profile</strong>
+                  <span>Education & Experience</span>
+                </div>
+                <div class="candidate-status">
+                  <i class="fas fa-check-circle"></i>
+                </div>
+              </div>
+
+              <div class="candidate-row">
+                <div class="candidate-avatar avatar-three">C</div>
+                <div class="candidate-info">
+                  <strong>Candidate Profile</strong>
+                  <span>Job Compatibility</span>
+                </div>
+                <div class="candidate-status">
+                  <i class="fas fa-check-circle"></i>
+                </div>
+              </div>
+
+              <div class="recruiter-card-footer">
+                <i class="fas fa-robot"></i>
+                AI-assisted candidate insights
+              </div>
+            </div>
+          </div>
+
+          <div class="audience-content">
+            <span class="section-tag">For Recruiters & Employers</span>
+
+            <h2>Find the Right Talent <span>Faster</span></h2>
+
+            <p>
+              Make recruitment more organized and informed. Evaluate applicant
+              qualifications, understand candidate strengths, and make better
+              hiring decisions.
+            </p>
+
+            <ul class="check-list">
+              <li>
+                <i class="fas fa-check-circle"></i>
+                Manage job postings and applicants
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                AI-powered applicant evaluation
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                Separate technical, education, and experience scores
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                Identify matching and missing skills
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                Compare and shortlist candidates
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i>
+                Review applicant resumes in one place
+              </li>
+            </ul>
+
+            <a href="register-recruiter.html" class="btn btn-primary">
+              Start Recruiting
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SPECIALIZATION ================= -->
+      <section
+        class="specialization-section section-padding"
+        id="specialization"
+      >
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-tag">Our Engineering Focus</span>
+            <h2>
+              Built for Engineering.<br /><span>Focused on the Future.</span>
+            </h2>
+            <p>
+              Supporting opportunities across engineering disciplines, with
+              specialized attention to emerging energy and power technologies.
+            </p>
+          </div>
+
+          <div class="specialization-grid">
+            <article class="specialization-card">
+              <div class="specialization-icon">
+                <i class="fas fa-solar-panel"></i>
+              </div>
+
+              <h3>Renewable Energy Systems</h3>
+
+              <p>
+                Explore opportunities and skill development in sustainable
+                energy technologies and systems.
+              </p>
+
+              <div class="specialization-tags">
+                <span>Solar PV</span>
+                <span>Wind Energy</span>
+                <span>Energy Storage</span>
+                <span>Hybrid Systems</span>
+                <span>Grid Integration</span>
+              </div>
+            </article>
+
+            <article class="specialization-card">
+              <div class="specialization-icon">
+                <i class="fas fa-bolt"></i>
+              </div>
+
+              <h3>DC Power Systems</h3>
+
+              <p>
+                Discover careers and develop expertise in modern DC power
+                infrastructure and power electronics.
+              </p>
+
+              <div class="specialization-tags">
+                <span>DC Distribution</span>
+                <span>Rectifiers</span>
+                <span>Converters</span>
+                <span>Battery Systems</span>
+                <span>Power Electronics</span>
+              </div>
+            </article>
+
+            <article class="specialization-card">
+              <div class="specialization-icon">
+                <i class="fas fa-gears"></i>
+              </div>
+
+              <h3>General Engineering</h3>
+
+              <p>
+                Connect with a broader range of technical careers, engineering
+                roles, and industry opportunities.
+              </p>
+
+              <div class="specialization-tags">
+                <span>Electrical</span>
+                <span>Electronics</span>
+                <span>Engineering Design</span>
+                <span>System Analysis</span>
+                <span>Technical Careers</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HOW IT WORKS ================= -->
+      <section class="how-section section-padding" id="how-it-works">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-tag">How It Works</span>
+            <h2>Your Journey to <span>Opportunity</span></h2>
+            <p>
+              A simple process that brings career development and recruitment
+              together.
+            </p>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-number">01</div>
+              <div class="step-icon">
+                <i class="fas fa-user-plus"></i>
+              </div>
+              <h3>Create Your Profile</h3>
+              <p>
+                Register, add your qualifications, skills, career interests, and
+                professional information.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-number">02</div>
+              <div class="step-icon">
+                <i class="fas fa-brain"></i>
+              </div>
+              <h3>Get AI Insights</h3>
+              <p>
+                Receive AI-powered analysis, career insights, skill evaluations,
+                and personalized recommendations.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-number">03</div>
+              <div class="step-icon">
+                <i class="fas fa-chart-line"></i>
+              </div>
+              <h3>Grow Your Skills</h3>
+              <p>
+                Follow learning plans, improve your skills, and track your
+                career development.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-number">04</div>
+              <div class="step-icon">
+                <i class="fas fa-handshake"></i>
+              </div>
+              <h3>Connect with Opportunities</h3>
+              <p>
+                Discover relevant jobs, apply for opportunities, and connect
+                with employers.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CTA ================= -->
+      <section class="cta-section section-padding" id="join">
+        <div class="container">
+          <div class="cta-content">
+            <div class="cta-icon">
+              <i class="fas fa-rocket"></i>
+            </div>
+
+            <h2>Ready to Take the <span>Next Step?</span></h2>
+
+            <p>
+              Whether you're building your career or searching for the right
+              talent, TalentBridge AI is here to help.
+            </p>
+
+            <div class="cta-actions">
+              <a href="register-student.html" class="btn btn-white btn-large">
+                Join as a Student
+                <i class="fas fa-arrow-right"></i>
+              </a>
+
+              <a
+                href="register-recruiter.html"
+                class="btn btn-cta-outline btn-large"
+              >
+                Join as a Recruiter
+                <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+
+            <p class="cta-login">
+              Already have an account?
+              <a href="login.html">Login here</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="landing-footer">
+      <div class="container footer-content">
+        <div class="footer-brand">
+          <a href="#home" class="brand footer-logo">
+            <div class="brand-icon">
+              <i class="fas fa-bridge"></i>
+            </div>
+            <span>TalentBridge <span class="brand-ai">AI</span></span>
+          </a>
+
+          <p>
+            Bridging talent with opportunity through AI-powered career
+            development and recruitment.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Platform</h4>
+            <a href="#features">Features</a>
+            <a href="#students">For Students</a>
+            <a href="#recruiters">For Recruiters</a>
+          </div>
+
+          <div class="footer-column">
+            <h4>Explore</h4>
+            <a href="#specialization">Engineering Focus</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#join">Get Started</a>
+          </div>
+
+          <div class="footer-column">
+            <h4>Account</h4>
+            <a href="login.html">Login</a>
+            <a href="register-student.html">Student Registration</a>
+            <a href="register-recruiter.html">Recruiter Registration</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom container">
+        <p>&copy; 2026 TalentBridge AI. All rights reserved.</p>
+        <p>Bridging Talent with Opportunity.</p>
+      </div>
+    </footer>
+
+    <!-- ================= MOBILE NAVIGATION ================= -->
+    <script>
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+      });
+
+      navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+        });
+      });
+    </script>
+  </body>
 </html>

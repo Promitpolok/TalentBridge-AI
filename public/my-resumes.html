@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Resumes | TalentBridge AI</title>
+
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="my-resumes.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="dashboard-layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon">
+            <i class="fa-solid fa-bridge"></i>
+          </div>
+          <div class="brand-text">
+            <h2>TalentBridge <span>AI</span></h2>
+            <p>Student Portal</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <p class="nav-heading">MAIN MENU</p>
+
+          <a class="nav-item" href="student-dashboard.html">
+            <i class="fa-solid fa-house"></i>
+            <span>Overview</span>
+          </a>
+
+          <a class="nav-item" href="profile.html">
+            <i class="fa-solid fa-user"></i>
+            <span>My Profile</span>
+          </a>
+
+          <a class="nav-item active" href="my-resumes.html">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>My Resumes</span>
+          </a>
+
+          <a class="nav-item" href="assessment.html">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Resume Assessment</span>
+          </a>
+
+          <a class="nav-item" href="chatbot.html">
+            <i class="fa-solid fa-robot"></i>
+            <span>AI Career Assistant</span>
+          </a>
+
+          <div class="nav-item disabled" title="Coming soon">
+            <i class="fa-solid fa-bookmark"></i>
+            <span>Saved Learning Plans</span>
+            <small>Soon</small>
+          </div>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a class="nav-item" href="login.html" id="logoutLink">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h1>My Resumes</h1>
+            <p>Manage your uploaded CVs in one place.</p>
+          </div>
+        </header>
+
+        <section class="resume-page-content">
+          <!-- INTRODUCTION -->
+          <div class="resume-intro">
+            <div>
+              <h2>Your Resume Library</h2>
+              <p>
+                Upload and manage multiple PDF resumes. You can download or
+                delete your files whenever you need.
+              </p>
+            </div>
+
+            <div class="resume-intro-icon">
+              <i class="fa-solid fa-folder-open"></i>
+            </div>
+          </div>
+
+          <!-- UPLOAD SECTION -->
+          <section class="resume-card upload-card">
+            <div class="section-heading">
+              <div class="section-icon">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+              </div>
+              <div>
+                <h2>Upload New Resume</h2>
+                <p>Select one or more PDF files from your device.</p>
+              </div>
+            </div>
+
+            <div class="upload-area">
+              <i class="fa-solid fa-file-pdf upload-file-icon"></i>
+
+              <h3>Choose your resume files</h3>
+              <p>PDF files only · Maximum 10 MB per file</p>
+
+              <input
+                type="file"
+                id="resumeFiles"
+                accept=".pdf,application/pdf"
+                multiple
+                hidden
+              />
+
+              <button type="button" class="primary-button" id="chooseFilesBtn">
+                <i class="fa-solid fa-folder-open"></i>
+                Choose Files
+              </button>
+
+              <div id="selectedFiles" class="selected-files"></div>
+
+              <button
+                type="button"
+                class="upload-button"
+                id="uploadBtn"
+                disabled
+              >
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                Upload Selected Resumes
+              </button>
+            </div>
+
+            <p id="uploadStatus" class="status-message" aria-live="polite"></p>
+          </section>
+
+          <!-- RESUME LIST -->
+          <section class="resume-card">
+            <div class="resume-list-heading">
+              <div class="section-heading">
+                <div class="section-icon">
+                  <i class="fa-solid fa-folder"></i>
+                </div>
+                <div>
+                  <h2>Uploaded Resumes</h2>
+                  <p>All resumes uploaded to your account.</p>
+                </div>
+              </div>
+
+              <button type="button" class="refresh-button" id="refreshBtn">
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+              </button>
+            </div>
+
+            <div
+              id="resumeListStatus"
+              class="status-message"
+              aria-live="polite"
+            >
+              Loading your resumes...
+            </div>
+
+            <div id="resumeList" class="resume-list"></div>
+          </section>
+
+          <!-- FUTURE ASSESSMENT -->
+          <section class="assessment-info-card">
+            <div class="assessment-info-icon">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+
+            <div>
+              <h2>AI Resume Assessment</h2>
+              <p>
+                The next stage will connect your selected resume to AI-powered
+                assessment, skill extraction, skill gap analysis and career
+                recommendations.
+              </p>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const SESSION_KEY = "talentbridge_session";
+
+      const resumeFiles = document.getElementById("resumeFiles");
+      const chooseFilesBtn = document.getElementById("chooseFilesBtn");
+      const uploadBtn = document.getElementById("uploadBtn");
+      const selectedFiles = document.getElementById("selectedFiles");
+      const uploadStatus = document.getElementById("uploadStatus");
+      const resumeList = document.getElementById("resumeList");
+      const resumeListStatus = document.getElementById("resumeListStatus");
+      const refreshBtn = document.getElementById("refreshBtn");
+
+      let selectedResumeFiles = [];
+
+      function getSession() {
+        for (const storage of [localStorage, sessionStorage]) {
+          try {
+            const storedSession = storage.getItem(SESSION_KEY);
+
+            if (storedSession) {
+              const session = JSON.parse(storedSession);
+
+              if (session && session.access_token) {
+                return session;
+              }
+            }
+          } catch (error) {
+            console.error("Unable to read login session:", error);
+          }
+        }
+
+        return null;
+      }
+
+      function getAccessToken() {
+        const session = getSession();
+        return session ? session.access_token : null;
+      }
+
+      function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (character) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;",
+          }[character];
+        });
+      }
+
+      function formatFileSize(bytes) {
+        if (bytes === null || bytes === undefined) {
+          return "Size unavailable";
+        }
+
+        if (bytes < 1024) {
+          return bytes + " B";
+        }
+
+        if (bytes < 1024 * 1024) {
+          return (bytes / 1024).toFixed(1) + " KB";
+        }
+
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+      }
+
+      function formatDate(dateValue) {
+        if (!dateValue) return "Date unavailable";
+
+        const date = new Date(dateValue);
+
+        if (Number.isNaN(date.getTime())) {
+          return "Date unavailable";
+        }
+
+        return date.toLocaleDateString(undefined, {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        });
+      }
+
+      async function apiRequest(url, options = {}) {
+        const accessToken = getAccessToken();
+
+        if (!accessToken) {
+          throw new Error(
+            "Your login session has expired. Please log in again.",
+          );
+        }
+
+        const response = await fetch(url, {
+          ...options,
+          headers: {
+            ...(options.headers || {}),
+            Authorization: "Bearer " + accessToken,
+          },
+        });
+
+        let data = {};
+
+        try {
+          data = await response.json();
+        } catch (error) {
+          data = {};
+        }
+
+        if (!response.ok) {
+          throw new Error(data.error || data.message || "Request failed.");
+        }
+
+        return data;
+      }
+
+      function showSelectedFiles() {
+        selectedFiles.innerHTML = "";
+
+        if (selectedResumeFiles.length === 0) {
+          selectedFiles.textContent = "No files selected.";
+          uploadBtn.disabled = true;
+          return;
+        }
+
+        selectedResumeFiles.forEach((file) => {
+          const item = document.createElement("div");
+          item.className = "selected-file-item";
+
+          item.innerHTML = `
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>${escapeHTML(file.name)}</span>
+          <small>${formatFileSize(file.size)}</small>
+        `;
+
+          selectedFiles.appendChild(item);
+        });
+
+        uploadBtn.disabled = false;
+      }
+
+      chooseFilesBtn.addEventListener("click", () => {
+        resumeFiles.click();
+      });
+
+      resumeFiles.addEventListener("change", () => {
+        selectedResumeFiles = Array.from(resumeFiles.files);
+        uploadStatus.textContent = "";
+        uploadStatus.className = "status-message";
+        showSelectedFiles();
+      });
+
+      async function loadResumes() {
+        resumeListStatus.textContent = "Loading your resumes...";
+        resumeListStatus.className = "status-message";
+        resumeList.innerHTML = "";
+
+        try {
+          const data = await apiRequest("/api/resumes");
+
+          const resumes = data.resumes || [];
+
+          if (resumes.length === 0) {
+            resumeListStatus.textContent = "";
+            resumeList.innerHTML = `
+            <div class="empty-resumes">
+              <i class="fa-regular fa-folder-open"></i>
+              <h3>No resumes uploaded yet</h3>
+              <p>Upload your first PDF resume to get started.</p>
+            </div>
+          `;
+            return;
+          }
+
+          resumeListStatus.textContent =
+            resumes.length +
+            (resumes.length === 1 ? " resume uploaded" : " resumes uploaded");
+
+          resumes.forEach((resume) => {
+            const item = document.createElement("article");
+            item.className = "resume-item";
+
+            item.innerHTML = `
+            <div class="resume-file-icon">
+              <i class="fa-solid fa-file-pdf"></i>
+            </div>
+
+            <div class="resume-details">
+              <h3>${escapeHTML(resume.file_name)}</h3>
+              <p>
+                ${formatFileSize(resume.file_size)}
+                <span>•</span>
+                Uploaded ${formatDate(resume.uploaded_at)}
+              </p>
+            </div>
+
+            <div class="resume-actions">
+              <button
+                type="button"
+                class="action-button download-button"
+                data-action="download"
+                data-id="${escapeHTML(resume.id)}"
+                title="Download resume"
+              >
+                <i class="fa-solid fa-download"></i>
+                <span>Download</span>
+              </button>
+
+              <button
+                type="button"
+                class="action-button delete-button"
+                data-action="delete"
+                data-id="${escapeHTML(resume.id)}"
+                title="Delete resume"
+              >
+                <i class="fa-solid fa-trash"></i>
+                <span>Delete</span>
+              </button>
+            </div>
+          `;
+
+            resumeList.appendChild(item);
+          });
+        } catch (error) {
+          resumeListStatus.textContent = error.message;
+          resumeListStatus.className = "status-message error";
+
+          if (error.message.includes("session has expired")) {
+            setTimeout(() => {
+              window.location.href = "login.html";
+            }, 1800);
+          }
+        }
+      }
+
+      async function uploadSelectedResumes() {
+        if (selectedResumeFiles.length === 0) return;
+
+        const invalidFile = selectedResumeFiles.find((file) => {
+          return (
+            file.type !== "application/pdf" ||
+            !file.name.toLowerCase().endsWith(".pdf")
+          );
+        });
+
+        if (invalidFile) {
+          uploadStatus.textContent =
+            "Only PDF files are allowed. Please remove: " + invalidFile.name;
+          uploadStatus.className = "status-message error";
+          return;
+        }
+
+        const oversizedFile = selectedResumeFiles.find((file) => {
+          return file.size > 10 * 1024 * 1024;
+        });
+
+        if (oversizedFile) {
+          uploadStatus.textContent =
+            "Each PDF must be 10 MB or smaller. Please remove: " +
+            oversizedFile.name;
+          uploadStatus.className = "status-message error";
+          return;
+        }
+
+        uploadBtn.disabled = true;
+        chooseFilesBtn.disabled = true;
+
+        let successfulUploads = 0;
+        const failedUploads = [];
+
+        for (let index = 0; index < selectedResumeFiles.length; index++) {
+          const file = selectedResumeFiles[index];
+
+          uploadStatus.textContent =
+            "Uploading " +
+            (index + 1) +
+            " of " +
+            selectedResumeFiles.length +
+            ": " +
+            file.name;
+
+          const formData = new FormData();
+          formData.append("resume", file);
+
+          try {
+            await apiRequest("/api/resumes", {
+              method: "POST",
+              body: formData,
+            });
+
+            successfulUploads++;
+          } catch (error) {
+            failedUploads.push(file.name + ": " + error.message);
+          }
+        }
+
+        if (successfulUploads === selectedResumeFiles.length) {
+          uploadStatus.textContent =
+            "All " + successfulUploads + " resume(s) uploaded successfully.";
+          uploadStatus.className = "status-message success";
+        } else if (successfulUploads > 0) {
+          uploadStatus.textContent =
+            successfulUploads +
+            " uploaded successfully. " +
+            failedUploads.length +
+            " failed.";
+          uploadStatus.className = "status-message error";
+        } else {
+          uploadStatus.textContent =
+            failedUploads.join(" | ") || "Resume upload failed.";
+          uploadStatus.className = "status-message error";
+        }
+
+        selectedResumeFiles = [];
+        resumeFiles.value = "";
+        showSelectedFiles();
+
+        chooseFilesBtn.disabled = false;
+        await loadResumes();
+      }
+
+      uploadBtn.addEventListener("click", uploadSelectedResumes);
+
+      async function downloadResume(resumeId) {
+        try {
+          const data = await apiRequest(
+            "/api/resumes/" + encodeURIComponent(resumeId) + "/download",
+          );
+
+          if (!data.downloadUrl) {
+            throw new Error("A download link could not be generated.");
+          }
+
+          window.location.href = data.downloadUrl;
+        } catch (error) {
+          alert("Unable to download resume: " + error.message);
+        }
+      }
+
+      async function deleteResume(resumeId) {
+        const confirmed = confirm(
+          "Are you sure you want to delete this resume? This action cannot be undone.",
+        );
+
+        if (!confirmed) return;
+
+        try {
+          await apiRequest("/api/resumes/" + encodeURIComponent(resumeId), {
+            method: "DELETE",
+          });
+
+          await loadResumes();
+        } catch (error) {
+          alert("Unable to delete resume: " + error.message);
+        }
+      }
+
+      resumeList.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-action]");
+
+        if (!button) return;
+
+        const resumeId = button.dataset.id;
+
+        if (button.dataset.action === "download") {
+          downloadResume(resumeId);
+        }
+
+        if (button.dataset.action === "delete") {
+          deleteResume(resumeId);
+        }
+      });
+
+      refreshBtn.addEventListener("click", loadResumes);
+
+      document
+        .getElementById("logoutLink")
+        .addEventListener("click", (event) => {
+          event.preventDefault();
+
+          const confirmed = confirm("Are you sure you want to log out?");
+
+          if (!confirmed) return;
+
+          localStorage.removeItem(SESSION_KEY);
+          sessionStorage.removeItem(SESSION_KEY);
+
+          window.location.href = "login.html";
+        });
+
+      // Initial page load
+      showSelectedFiles();
+      loadResumes();
+    </script>
+  </body>
+</html>

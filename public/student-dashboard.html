@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="TalentBridge AI student dashboard for resume evaluation, skill gap analysis and career guidance."
+    />
+
+    <title>Student Dashboard | TalentBridge AI</title>
+
+    <link rel="stylesheet" href="dashboard.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i class="fas fa-bridge"></i>
+        </div>
+
+        <div class="brand-text">
+          <h2>TalentBridge <span>AI</span></h2>
+          <p>Student Portal</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="nav-links">
+          <a href="student-dashboard.html" class="nav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Overview</span>
+          </a>
+
+          <a href="profile.html" class="nav-item">
+            <i class="fa-solid fa-user"></i>
+            <span>My Profile</span>
+          </a>
+
+          <a href="my-resumes.html" class="nav-item">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>My Resumes</span>
+          </a>
+
+          <a href="assessment.html" class="nav-item">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <span>Resume Assessment</span>
+          </a>
+
+          <a href="assessment-history.html" class="nav-item">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Analysis History</span>
+          </a>
+
+          <a href="chatbot.html" class="nav-item">
+            <i class="fa-solid fa-robot"></i>
+            <span>AI Career Assistant</span>
+          </a>
+
+          <div class="nav-item disabled" title="Coming soon">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Career Development</span>
+            <small>Soon</small>
+          </div>
+
+          <div class="nav-item disabled" title="Coming soon">
+            <i class="fa-solid fa-bookmark"></i>
+            <span>Saved Learning Plans</span>
+            <small>Soon</small>
+          </div>
+
+          <a href="browse-jobs.html" class="nav-item">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Browse Jobs</span>
+          </a>
+
+          <a href="my-applications.html" class="nav-item">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>My Applications</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-help">
+          <div class="help-icon">
+            <i class="fa-solid fa-circle-question"></i>
+          </div>
+
+          <div>
+            <strong>Need assistance?</strong>
+            <p>Use your AI Career Assistant.</p>
+          </div>
+        </div>
+
+        <a href="login.html" class="logout-link">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Navigation -->
+      <header class="top-bar">
+        <div class="page-heading">
+          <p class="breadcrumb">Student Portal / Overview</p>
+          <h1>Dashboard Overview</h1>
+        </div>
+
+        <div class="top-actions">
+          <a
+            href="chatbot.html"
+            class="top-action-button"
+            title="AI Career Assistant"
+          >
+            <i class="fa-solid fa-robot"></i>
+          </a>
+
+          <a href="profile.html" class="user-profile">
+            <div class="user-avatar">
+              <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="user-details">
+              <strong class="user-name-display">Student</strong>
+              <span>Student Account</span>
+            </div>
+
+            <i class="fa-solid fa-chevron-down"></i>
+          </a>
+        </div>
+      </header>
+
+      <!-- Dashboard Content -->
+      <div class="dashboard-content">
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+          <div class="welcome-content">
+            <span class="welcome-label">
+              <i class="fa-solid fa-sparkles"></i>
+              YOUR CAREER JOURNEY STARTS HERE
+            </span>
+
+            <h2>
+              Welcome back, <span class="user-name-display">Student</span>!
+            </h2>
+
+            <p>
+              Build your professional future with AI-powered resume evaluation,
+              skill gap analysis and personalized career guidance.
+            </p>
+
+            <a href="assessment.html" class="primary-button">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              Start Resume Assessment
+            </a>
+          </div>
+
+          <div class="welcome-illustration">
+            <i class="fa-solid fa-user-graduate"></i>
+            <div class="illustration-badge">
+              <i class="fa-solid fa-chart-line"></i>
+              Grow Your Career
+            </div>
+          </div>
+        </section>
+
+        <!-- Career Focus -->
+        <section class="career-focus-section">
+          <div class="section-heading">
+            <div>
+              <h2>Explore Your Engineering Career</h2>
+              <p>
+                Discover opportunities in general engineering and specialized
+                technical fields.
+              </p>
+            </div>
+          </div>
+
+          <div class="focus-grid">
+            <article class="focus-card">
+              <div class="focus-icon general-icon">
+                <i class="fa-solid fa-gears"></i>
+              </div>
+
+              <div>
+                <h3>General Engineering</h3>
+                <p>
+                  Develop technical skills and explore engineering career
+                  opportunities across different industries.
+                </p>
+              </div>
+            </article>
+
+            <article class="focus-card">
+              <div class="focus-icon renewable-icon">
+                <i class="fa-solid fa-solar-panel"></i>
+              </div>
+
+              <div>
+                <h3>Renewable Energy Systems</h3>
+                <p>
+                  Explore solar PV, wind energy, battery storage, hybrid systems
+                  and grid integration.
+                </p>
+              </div>
+            </article>
+
+            <article class="focus-card">
+              <div class="focus-icon dc-icon">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+
+              <div>
+                <h3>DC Power Systems</h3>
+                <p>
+                  Develop knowledge of DC distribution, converters, rectifiers,
+                  batteries and power electronics.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Career Statistics -->
+        <section class="stats-section">
+          <div class="section-heading">
+            <div>
+              <h2>Your Career Overview</h2>
+              <p>Your progress will appear here as you use TalentBridge AI.</p>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top">
+                <div class="stat-icon purple">
+                  <i class="fa-solid fa-file-lines"></i>
+                </div>
+                <span class="stat-caption">Resume Management</span>
+              </div>
+
+              <h3 id="totalResumesCount">--</h3>
+              <p>Resumes uploaded</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">
+                <div class="stat-icon blue">
+                  <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <span class="stat-caption">AI Assessment</span>
+              </div>
+
+              <h3 id="totalAssessmentsCount">--</h3>
+              <p>Assessments completed</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">
+                <div class="stat-icon green">
+                  <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <span class="stat-caption">Career Readiness</span>
+              </div>
+
+              <h3 id="careerReadinessScore">--</h3>
+              <p>Complete an assessment to establish your progress</p>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-top">
+                <div class="stat-icon orange">
+                  <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <span class="stat-caption">Job Applications</span>
+              </div>
+
+              <h3 id="totalApplicationsCount">--</h3>
+              <p>Applications submitted</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Assessment and Skills -->
+        <section class="dashboard-two-column">
+          <article class="dashboard-card assessment-card">
+            <div class="card-heading">
+              <div>
+                <h2>Latest AI Assessment</h2>
+                <p>Your most recent resume evaluation.</p>
+              </div>
+
+              <i class="fa-solid fa-chart-line heading-icon"></i>
+            </div>
+
+            <div id="latestAssessmentContent">
+              <div class="empty-state">
+                <div class="empty-icon">
+                  <i class="fa-solid fa-file-circle-question"></i>
+                </div>
+
+                <h3>No assessment available yet</h3>
+
+                <p>
+                  Upload your resume and complete an AI assessment to see your
+                  match score, skill analysis and recommendations.
+                </p>
+
+                <a href="assessment.html" class="secondary-button">
+                  Assess My Resume
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="dashboard-card skills-card">
+            <div class="card-heading">
+              <div>
+                <h2>Skill Development</h2>
+                <p>Your technical and soft skill progress.</p>
+              </div>
+
+              <i class="fa-solid fa-brain heading-icon"></i>
+            </div>
+
+            <div id="dashboardSkillsContent">
+              <div class="skill-empty-state">
+                <div class="skill-placeholder">
+                  <i class="fa-solid fa-code"></i>
+                  <div>
+                    <strong>Technical Skills</strong>
+                    <span>Awaiting resume analysis</span>
+                  </div>
+                </div>
+
+                <div class="skill-placeholder">
+                  <i class="fa-solid fa-people-group"></i>
+                  <div>
+                    <strong>Soft Skills</strong>
+                    <span>Awaiting resume analysis</span>
+                  </div>
+                </div>
+
+                <div class="skill-placeholder">
+                  <i class="fa-solid fa-lightbulb"></i>
+                  <div>
+                    <strong>Skill Gap Analysis</strong>
+                    <span>Complete an assessment to identify skill gaps</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Jobs and Learning -->
+        <section class="dashboard-two-column">
+          <article class="dashboard-card">
+            <div class="card-heading">
+              <div>
+                <h2>Recommended Engineering Opportunities</h2>
+                <p>Explore opportunities that match your career interests.</p>
+              </div>
+
+              <i class="fa-solid fa-briefcase heading-icon"></i>
+            </div>
+
+            <div id="dashboardRecommendedJobs">
+              <div class="empty-state compact-empty">
+                <div class="empty-icon">
+                  <i class="fa-solid fa-spinner fa-spin"></i>
+                </div>
+
+                <h3>Loading opportunities...</h3>
+
+                <p>Please wait while we find available engineering jobs.</p>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <a href="browse-jobs.html" class="text-link">
+                Browse All Jobs <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="dashboard-card">
+            <div class="card-heading">
+              <div>
+                <h2>Learning Recommendations</h2>
+                <p>Discover what you can learn next.</p>
+              </div>
+
+              <i class="fa-solid fa-graduation-cap heading-icon"></i>
+            </div>
+
+            <div id="dashboardLearningContent">
+              <div class="empty-state compact-empty">
+                <div class="empty-icon">
+                  <i class="fa-solid fa-book-open"></i>
+                </div>
+
+                <h3>No learning recommendations yet</h3>
+
+                <p>
+                  Complete your resume assessment to identify skills you should
+                  focus on developing.
+                </p>
+
+                <a href="assessment.html" class="text-link">
+                  Start an assessment
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Recent Activity -->
+        <section class="dashboard-card activity-card">
+          <div class="card-heading">
+            <div>
+              <h2>Recent Activity</h2>
+              <p>Your recent activities will appear here.</p>
+            </div>
+
+            <i class="fa-solid fa-clock-rotate-left heading-icon"></i>
+          </div>
+
+          <div id="dashboardActivityContent">
+            <div class="activity-empty">
+              <i class="fa-solid fa-calendar-check"></i>
+              <p>No recent activity to display.</p>
+              <span>
+                Start by uploading your resume or completing an assessment.
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+          <p>
+            © 2026 TalentBridge AI. Smart CV Evaluation, Skill Gap Analysis and
+            Career Guidance.
+          </p>
+
+          <p>Empowering Engineering Careers.</p>
+        </footer>
+      </div>
+    </main>
+
+    <!-- Dashboard JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>

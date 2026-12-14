@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Explore engineering jobs and career opportunities with TalentBridge AI."
+    />
+
+    <title>Browse Jobs | TalentBridge AI</title>
+
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="browse-jobs.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i class="fas fa-bridge"></i>
+        </div>
+
+        <div class="brand-text">
+          <h2>TalentBridge <span>AI</span></h2>
+          <p>Student Portal</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <nav class="nav-links">
+          <a href="student-dashboard.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Overview</span>
+          </a>
+
+          <a href="profile.html" class="nav-item">
+            <i class="fa-solid fa-user"></i>
+            <span>My Profile</span>
+          </a>
+
+          <a href="my-resumes.html" class="nav-item">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>My Resumes</span>
+          </a>
+
+          <a href="assessment.html" class="nav-item">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <span>Resume Assessment</span>
+          </a>
+
+          <a href="assessment-history.html" class="nav-item">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Analysis History</span>
+          </a>
+
+          <a href="chatbot.html" class="nav-item">
+            <i class="fa-solid fa-robot"></i>
+            <span>AI Career Assistant</span>
+          </a>
+
+          <div class="nav-item disabled" title="Coming soon">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Career Development</span>
+            <small>Soon</small>
+          </div>
+
+          <div class="nav-item disabled" title="Coming soon">
+            <i class="fa-solid fa-bookmark"></i>
+            <span>Saved Learning Plans</span>
+            <small>Soon</small>
+          </div>
+
+          <a href="browse-jobs.html" class="nav-item active">
+            <i class="fa-solid fa-briefcase"></i>
+            <span>Browse Jobs</span>
+          </a>
+
+          <a href="my-applications.html" class="nav-item">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>My Applications</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-help">
+          <div class="help-icon">
+            <i class="fa-solid fa-circle-question"></i>
+          </div>
+
+          <div>
+            <strong>Need assistance?</strong>
+            <p>Use your AI Career Assistant.</p>
+          </div>
+        </div>
+
+        <a href="login.html" class="logout-link">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Navigation -->
+      <header class="top-bar">
+        <div class="page-heading">
+          <p class="breadcrumb">Student Portal / Browse Jobs</p>
+          <h1>Explore Job Opportunities</h1>
+        </div>
+
+        <div class="top-actions">
+          <a
+            href="chatbot.html"
+            class="top-action-button"
+            title="AI Career Assistant"
+          >
+            <i class="fa-solid fa-robot"></i>
+          </a>
+
+          <a href="profile.html" class="user-profile">
+            <div class="user-avatar">
+              <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="user-details">
+              <strong>Student</strong>
+              <span>Student Account</span>
+            </div>
+
+            <i class="fa-solid fa-chevron-down"></i>
+          </a>
+        </div>
+      </header>
+
+      <!-- Browse Jobs Content -->
+      <div class="dashboard-content">
+        <section class="jobs-welcome-section">
+          <div>
+            <span class="jobs-eyebrow">
+              <i class="fa-solid fa-briefcase"></i>
+              CAREER OPPORTUNITIES
+            </span>
+
+            <h2>Find Your Next Opportunity</h2>
+
+            <p>
+              Explore engineering opportunities, discover new career paths, and
+              apply using your TalentBridge AI resume.
+            </p>
+          </div>
+        </section>
+
+        <!-- Job Search -->
+        <section class="jobs-search-section">
+          <div class="jobs-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+              type="text"
+              id="jobSearchInput"
+              placeholder="Search job titles, companies or skills..."
+            />
+          </div>
+
+          <div class="jobs-filter-row">
+            <select id="employmentTypeFilter">
+              <option value="">All Employment Types</option>
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Internship">Internship</option>
+              <option value="Contract">Contract</option>
+            </select>
+
+            <input
+              type="text"
+              id="locationFilter"
+              placeholder="Filter by location"
+            />
+
+            <button type="button" id="clearFiltersBtn">
+              <i class="fa-solid fa-rotate-left"></i>
+              Clear Filters
+            </button>
+          </div>
+        </section>
+
+        <!-- Job Results -->
+        <section class="jobs-results-section">
+          <div class="jobs-results-heading">
+            <div>
+              <h2>Available Jobs</h2>
+              <p id="jobsResultCount">Loading opportunities...</p>
+            </div>
+
+            <button type="button" id="refreshJobsBtn" title="Refresh jobs">
+              <i class="fa-solid fa-rotate"></i>
+            </button>
+          </div>
+
+          <div id="jobsMessage" class="jobs-message" hidden></div>
+
+          <div id="jobsList" class="jobs-list">
+            <div class="jobs-loading">
+              <i class="fa-solid fa-spinner fa-spin"></i>
+              Loading available jobs...
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- =========================================
+       JOB APPLICATION MODAL
+  ========================================== -->
+
+    <div id="jobApplicationModal" class="application-modal" hidden>
+      <div class="application-modal-overlay" id="applicationModalOverlay"></div>
+
+      <div
+        class="application-modal-content"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="applicationModalTitle"
+      >
+        <div class="application-modal-header">
+          <div>
+            <span class="application-modal-eyebrow"> JOB APPLICATION </span>
+
+            <h2 id="applicationModalTitle">Apply for this Position</h2>
+
+            <p id="applicationJobTitle">
+              Select your resume and submit your application.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            id="closeApplicationModalBtn"
+            class="application-modal-close"
+            aria-label="Close application form"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <form id="jobApplicationForm">
+          <input type="hidden" id="applicationJobId" />
+
+          <div class="application-form-group">
+            <label>Choose Resume Option <span>*</span></label>
+
+            <div class="resume-option-selector">
+              <label>
+                <input
+                  type="radio"
+                  name="resumeOption"
+                  value="existing"
+                  checked
+                />
+                Select Existing Resume
+              </label>
+
+              <label>
+                <input type="radio" name="resumeOption" value="upload" />
+                Upload New Resume
+              </label>
+            </div>
+          </div>
+
+          <div class="application-form-group" id="existingResumeGroup">
+            <label for="applicationResume">
+              Select Resume <span>*</span>
+            </label>
+
+            <select id="applicationResume" required>
+              <option value="">Loading your resumes...</option>
+            </select>
+
+            <small>Choose the resume you want the recruiter to review.</small>
+          </div>
+
+          <div class="application-form-group" id="uploadResumeGroup" hidden>
+            <label for="applicationResumeFile">
+              Upload Resume (PDF) <span>*</span>
+            </label>
+
+            <input
+              type="file"
+              id="applicationResumeFile"
+              accept=".pdf,application/pdf"
+            />
+
+            <small>PDF/DOCX format supported. Maximum file size: 10 MB.</small>
+          </div>
+
+          <div class="application-form-group">
+            <label for="applicationCoverLetter">
+              Cover Letter <span>(Optional)</span>
+            </label>
+
+            <textarea
+              id="applicationCoverLetter"
+              rows="5"
+              maxlength="5000"
+              placeholder="Introduce yourself and explain why you are interested in this position..."
+            ></textarea>
+
+            <small> Maximum 5,000 characters. </small>
+          </div>
+
+          <div id="applicationFormMessage" hidden></div>
+
+          <div class="application-form-actions">
+            <button
+              type="button"
+              id="cancelApplicationBtn"
+              class="application-cancel-btn"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              id="submitApplicationBtn"
+              class="application-submit-btn"
+            >
+              <i class="fa-solid fa-paper-plane"></i>
+              Submit Application
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="browse-jobs.js"></script>
+  </body>
+</html>

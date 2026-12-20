@@ -57,7 +57,7 @@ TalentBridge-AI connects students/job seekers with recruiters using Google Gemin
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/TalentBridge-AI.git
+git clone https://github.com/Promitpolok/TalentBridge-AI.git
 cd TalentBridge-AI
 2. Install dependencies
 Bash
